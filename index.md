@@ -1,8 +1,8 @@
 ---
-title: Materiales de estudio
+title: Sistemas Tecnológicos 3
 ---
 
-# Materiales de estudio
+# Sistemas Tecnológicos 3
 
 Wiki de módulos de estudio. Cada módulo tiene una versión web y una versión PDF.
 
