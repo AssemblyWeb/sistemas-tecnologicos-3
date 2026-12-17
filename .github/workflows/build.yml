@@ -1,0 +1,82 @@
+name: Build study materials
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - index.md
+      - '**/src/*.md'
+      - assets/estilo.css
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Pandoc and WeasyPrint
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes pandoc weasyprint
+
+      - name: Compile study modules
+        env:
+          GITHUB_WORKSPACE: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' source; do
+            source_dir="$(dirname "$source")"
+            materia_dir="$(dirname "$source_dir")"
+            dist_dir="$materia_dir/dist"
+            name="$(basename "$source" .md)"
+            mkdir -p "$dist_dir"
+
+            pandoc "$source" \
+              --standalone \
+              --embed-resources \
+              --toc \
+              --css="$GITHUB_WORKSPACE/assets/estilo.css" \
+              --resource-path=".:$source_dir" \
+              --output="$dist_dir/$name.html"
+
+            pandoc "$source" \
+              --pdf-engine=weasyprint \
+              --toc \
+              --css="$GITHUB_WORKSPACE/assets/estilo.css" \
+              --resource-path=".:$source_dir" \
+              --output="$dist_dir/$name.pdf"
+          done < <(find materias -type f -path '*/src/*.md' -print0)
+
+      - name: Compile wiki homepage
+        if: ${{ hashFiles('index.md') != '' }}
+        run: |
+          pandoc index.md \
+            --standalone \
+            --embed-resources \
+            --toc \
+            --css=assets/estilo.css \
+            --resource-path=. \
+            --output=index.html
+
+      - name: Commit generated files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- index.html
+          while IFS= read -r -d '' dist_dir; do
+            git add -A -- "$dist_dir"
+          done < <(find materias -type d -name dist -print0)
+
+          if git diff --cached --quiet; then
+            echo "No generated files changed."
+            exit 0
+          fi
+
+          git commit -m "Build study materials"
+          git push
