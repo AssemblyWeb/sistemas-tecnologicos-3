@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Prof. Alfio Perino" />
+  <title>Módulo 01 — Sistemas embebidos y sensores</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">:root {
+color-scheme: light;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+color: #24292f;
+background: #ffffff;
+line-height: 1.65;
+}
+body {
+box-sizing: border-box;
+max-width: 900px;
+margin: 0 auto;
+padding: 2rem;
+}
+h1,
+h2,
+h3,
+h4 {
+line-height: 1.25;
+margin-top: 1.8em;
+}
+h1 {
+border-bottom: 1px solid #d8dee4;
+padding-bottom: 0.35em;
+}
+a {
+color: #0969da;
+text-decoration: none;
+}
+a:hover {
+text-decoration: underline;
+}
+img {
+max-width: 100%;
+height: auto;
+}
+blockquote {
+margin: 1.25rem 0;
+padding: 0.75rem 1rem;
+border-left: 4px solid #0969da;
+background: #f6f8fa;
+color: #57606a;
+}
+pre,
+code {
+font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+code {
+padding: 0.15em 0.35em;
+border-radius: 4px;
+background: #f6f8fa;
+font-size: 0.9em;
+}
+pre {
+overflow-x: auto;
+padding: 1rem;
+border: 1px solid #d8dee4;
+border-radius: 6px;
+background: #f6f8fa;
+line-height: 1.45;
+}
+pre code {
+padding: 0;
+background: transparent;
+}
+table {
+display: block;
+width: 100%;
+overflow-x: auto;
+border-collapse: collapse;
+}
+th,
+td {
+padding: 0.55rem 0.75rem;
+border: 1px solid #d8dee4;
+text-align: left;
+}
+th {
+background: #f6f8fa;
+}
+tr:nth-child(even) {
+background: #fbfcfd;
+}
+@page {
+size: A4;
+margin: 20mm 18mm 22mm;
+@bottom-right {
+color: #57606a;
+font-size: 9pt;
+content: "Página " counter(page) " de " counter(pages);
+}
+}
+@media print {
+body {
+max-width: none;
+margin: 0;
+padding: 0;
+font-size: 10.5pt;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+pre,
+blockquote,
+table,
+img {
+break-inside: avoid;
+}
+h1,
+h2,
+h3,
+h4 {
+break-after: avoid;
+}
+thead {
+display: table-header-group;
+}
+tr {
+break-inside: avoid;
+}
+pre {
+white-space: pre-wrap;
+overflow-wrap: anywhere;
+}
+#title-block-header,
+.solo-pantalla {
+display: none !important;
+}
+}
+@media screen and (max-width: 600px) {
+body {
+padding: 1rem;
+font-size: 0.98rem;
+}
+h1 {
+font-size: 1.8rem;
+}
+}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Módulo 01 — Sistemas embebidos y sensores</h1>
+<p class="subtitle">Sistemas embebidos y sensores</p>
+<p class="author">Prof. Alfio Perino</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#conceptos-de-sistemas-embebidos-y-sensores" id="toc-conceptos-de-sistemas-embebidos-y-sensores">Conceptos de
+sistemas embebidos y sensores</a>
+<ul>
+<li><a href="#definición-de-sistema-embebido" id="toc-definición-de-sistema-embebido">Definición de Sistema
+Embebido</a>
+<ul>
+<li><a href="#computadora-común-o-sistema-embebido" id="toc-computadora-común-o-sistema-embebido">¿Computadora común o
+sistema embebido?</a></li>
+</ul></li>
+<li><a href="#estructura-lógica-de-un-sistema-embebido" id="toc-estructura-lógica-de-un-sistema-embebido">Estructura lógica de
+un sistema embebido</a>
+<ul>
+<li><a href="#entrada" id="toc-entrada">1. Entrada</a></li>
+<li><a href="#procesamiento" id="toc-procesamiento">2.
+Procesamiento</a></li>
+<li><a href="#salida" id="toc-salida">3. Salida</a></li>
+</ul></li>
+<li><a href="#ejemplo-iluminación-automática" id="toc-ejemplo-iluminación-automática">Ejemplo: iluminación
+automática</a></li>
+<li><a href="#qué-hay-dentro-de-un-sistema-embebido" id="toc-qué-hay-dentro-de-un-sistema-embebido">¿Qué hay dentro de un
+sistema embebido?</a>
+<ul>
+<li><a href="#microcontrolador" id="toc-microcontrolador">Microcontrolador</a></li>
+<li><a href="#sensores" id="toc-sensores">Sensores</a></li>
+<li><a href="#actuadores" id="toc-actuadores">Actuadores</a></li>
+<li><a href="#esquema-de-interacción" id="toc-esquema-de-interacción">Esquema de interacción</a></li>
+</ul></li>
+<li><a href="#actividad-1-diseñá-un-sistema-embebido" id="toc-actividad-1-diseñá-un-sistema-embebido">Actividad 1: Diseñá un
+sistema embebido</a>
+<ul>
+<li><a href="#opción-a-invernadero-automático" id="toc-opción-a-invernadero-automático">Opción A: Invernadero
+automático</a></li>
+<li><a href="#opción-b-sistema-de-alarma" id="toc-opción-b-sistema-de-alarma">Opción B: Sistema de alarma</a></li>
+<li><a href="#opción-c-semáforo-inteligente" id="toc-opción-c-semáforo-inteligente">Opción C: Semáforo
+inteligente</a></li>
+<li><a href="#opción-d-riego-automático" id="toc-opción-d-riego-automático">Opción D: Riego automático</a></li>
+</ul></li>
+<li><a href="#desafío-diseñá-un-sistema-embebido-para-resolver-un-problema-cotidiano" id="toc-desafío-diseñá-un-sistema-embebido-para-resolver-un-problema-cotidiano">Desafío:
+Diseñá un sistema embebido para resolver un problema cotidiano</a></li>
+</ul></li>
+</ul>
+</nav>
+<div class="solo-pantalla">
+<p><a href="../../../index.html">← Volver a la portada</a></p>
+</div>
+<h1 id="conceptos-de-sistemas-embebidos-y-sensores">Conceptos de
+sistemas embebidos y sensores</h1>
+<h2 id="definición-de-sistema-embebido">Definición de Sistema
+Embebido</h2>
+<p>Un <strong>Sistema Embebido</strong> (o sistema integrado) es una
+combinación de hardware electrónico (procesadores, memorias, sensores,
+actuadores) y software especial denominado <em>firmware</em>, concebida
+para ejecutar una función única, dedicada y específica de forma
+autónoma.</p>
+<p>A diferencia de una computadora personal (PC) o un smartphone
+—diseñados para ejecutar un número indeterminado de aplicaciones
+generales—, un sistema embebido vive “dentro” del objeto que controla.
+Su universo empieza y termina en las fronteras del circuito impreso:
+procesa entradas físicas locales (la pulsación de un botón, la
+temperatura de un motor), aplica un algoritmo lógico y genera una
+respuesta física (activar un relé, girar un motor, encender un LED).
+¿Dónde hay computadoras que no parecen computadoras? ¿Cuántos sistemas
+con “inteligencia” usamos antes de llegar a la escuela?</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Dispositivo</th>
+<th style="text-align: left;">Clasificación</th>
+<th style="text-align: left;">Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Microondas</strong></td>
+<td style="text-align: left;">Sistema Embebido</td>
+<td style="text-align: left;">Función única, dedicada y específica.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Lavarropas</strong></td>
+<td style="text-align: left;">Sistema Embebido</td>
+<td style="text-align: left;">Función dedicada y autónoma.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Semáforo</strong></td>
+<td style="text-align: left;">Sistema Embebido</td>
+<td style="text-align: left;">Ejecuta una secuencia lógica fija y
+dedicada.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ascensor</strong></td>
+<td style="text-align: left;">Sistema Embebido</td>
+<td style="text-align: left;">Operación dedicada al control del
+movimiento.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Aire acondicionado</strong></td>
+<td style="text-align: left;">Sistema Embebido</td>
+<td style="text-align: left;">Control de temperatura con lógica
+fija.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Reloj digital</strong></td>
+<td style="text-align: left;">Sistema Embebido</td>
+<td style="text-align: left;">Función específica de medición de
+tiempo.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Impresora</strong></td>
+<td style="text-align: left;">Sistema Embebido</td>
+<td style="text-align: left;">Función dedicada a la gestión de
+impresión.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Router Wi-Fi</strong></td>
+<td style="text-align: left;">Sistema Embebido</td>
+<td style="text-align: left;">Función dedicada a la gestión de red.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Alarma</strong></td>
+<td style="text-align: left;">Sistema Embebido</td>
+<td style="text-align: left;">Función específica de monitoreo y
+alerta.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Automóvil</strong></td>
+<td style="text-align: left;">Sistema Embebido*</td>
+<td style="text-align: left;">Contiene múltiples sistemas embebidos (ej.
+ABS).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Celular</strong></td>
+<td style="text-align: left;">Computadora General</td>
+<td style="text-align: left;">Ejecuta un número indeterminado de
+aplicaciones generales.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Smart TV</strong></td>
+<td style="text-align: left;">Computadora General</td>
+<td style="text-align: left;">Capacidad de ejecutar sistemas operativos
+y diversas apps.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><em>*Nota: El automóvil se clasifica aquí como un sistema embebido
+porque, aunque es complejo, su operación central se basa en múltiples
+unidades de control (sistemas embebidos) dedicadas a tareas específicas
+como el frenado o la inyección.</em></p>
+</blockquote>
+<hr />
+<h3 id="computadora-común-o-sistema-embebido">¿Computadora común o
+sistema embebido?</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Característica</th>
+<th style="text-align: left;">Computadora de propósito general / PC</th>
+<th style="text-align: left;">Sistema embebido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Objetivo</strong></td>
+<td style="text-align: left;">Realiza muchas tareas diferentes.</td>
+<td style="text-align: left;">Está diseñado para realizar una tarea
+específica y dedicada.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Software</strong></td>
+<td style="text-align: left;">El usuario puede instalar y ejecutar
+diferentes programas.</td>
+<td style="text-align: left;">Normalmente ejecuta un software o programa
+determinado.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Interfaz de usuario</strong></td>
+<td style="text-align: left;">Generalmente utiliza teclado, pantalla,
+mouse, etc.</td>
+<td style="text-align: left;">Puede no tener una interfaz visible para
+el usuario.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Multitarea</strong></td>
+<td style="text-align: left;">Puede ejecutar varios programas al mismo
+tiempo.</td>
+<td style="text-align: left;">Generalmente se concentra en una función
+específica.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Consumo y tamaño</strong></td>
+<td style="text-align: left;">Mayor consumo de energía y tamaño más
+grande.</td>
+<td style="text-align: left;">Muy bajo consumo y tamaño compacto.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sistema operativo</strong></td>
+<td style="text-align: left;">Windows, Linux, macOS, entre otros.</td>
+<td style="text-align: left;">Puede funcionar sin sistema operativo
+(<em>bare-metal</em>) o utilizar un RTOS.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Costo</strong></td>
+<td style="text-align: left;">Generalmente más alto.</td>
+<td style="text-align: left;">Bajo o muy bajo, dependiendo del
+dispositivo.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ejemplos</strong></td>
+<td style="text-align: left;">PC de escritorio, notebook.</td>
+<td style="text-align: left;">Arduino, ESP32, lavarropas automático,
+microondas, sistema de alarma.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="estructura-lógica-de-un-sistema-embebido">Estructura lógica de
+un sistema embebido</h2>
+<pre class="mermaid"><code>    A[ENTRADA] --&gt; B[PROCESAMIENTO] --&gt; C[SALIDA]</code></pre>
+<h3 id="entrada">1. Entrada</h3>
+<p>Es la información que recibe el sistema.</p>
+<ul>
+<li>Botón.</li>
+<li>Sensor de temperatura.</li>
+<li>Sensor de luz.</li>
+<li>Micrófono.</li>
+<li>Sensor de movimiento.</li>
+</ul>
+<h3 id="procesamiento">2. Procesamiento</h3>
+<p>Un controlador interpreta la información y toma una decisión según un
+programa.</p>
+<ul>
+<li>Microcontrolador.</li>
+<li>Arduino.</li>
+<li>ESP32.</li>
+<li>PLC, según el contexto industrial.</li>
+</ul>
+<h3 id="salida">3. Salida</h3>
+<p>Es la acción que realiza el sistema.</p>
+<ul>
+<li>Encender un LED.</li>
+<li>Activar un motor.</li>
+<li>Emitir un sonido.</li>
+<li>Mostrar información.</li>
+<li>Encender una calefacción.</li>
+</ul>
+<hr />
+<h2 id="ejemplo-iluminación-automática">Ejemplo: iluminación
+automática</h2>
+<p><em>¿Cómo funcionaría una luz que se enciende automáticamente cuando
+oscurece?</em></p>
+<pre class="mermaid"><code>    Sensor de luz --&gt; Microcontrolador --&gt; Lámpara</code></pre>
+<p>Y luego agregá el programa:</p>
+<ul>
+<li><strong>SI</strong> hay poca luz → encender lámpara</li>
+<li><strong>SI</strong> hay suficiente luz → apagar lámpara</li>
+</ul>
+<p>Podés escribirlo como pseudocódigo:</p>
+<pre class="text"><code>SI luz &lt; nivel_mínimo
+    encender luz
+SINO
+    apagar luz</code></pre>
+<blockquote>
+<p><strong>Idea fundamental:</strong> El hardware permite interactuar
+con el mundo físico y el software define cómo debe comportarse el
+sistema.</p>
+</blockquote>
+<hr />
+<h2 id="qué-hay-dentro-de-un-sistema-embebido">¿Qué hay dentro de un
+sistema embebido?</h2>
+<h3 id="microcontrolador">Microcontrolador</h3>
+<p>Es como el «cerebro» del sistema y se compone de:</p>
+<ul>
+<li>Procesador.</li>
+<li>Memoria.</li>
+<li>Entradas y salidas.</li>
+<li>Programa almacenado.</li>
+</ul>
+<h3 id="sensores">Sensores</h3>
+<p>Permiten que el sistema <strong>perciba</strong> algo.</p>
+<ul>
+<li>Temperatura.</li>
+<li>Luz.</li>
+<li>Distancia.</li>
+<li>Movimiento.</li>
+<li>Humedad.</li>
+</ul>
+<h3 id="actuadores">Actuadores</h3>
+<p>Permiten que el sistema <strong>actúe sobre el mundo
+físico</strong>.</p>
+<ul>
+<li>Motor.</li>
+<li>LED.</li>
+<li>Relé.</li>
+<li>Buzzer.</li>
+<li>Servomotor.</li>
+</ul>
+<h3 id="esquema-de-interacción">Esquema de interacción</h3>
+<pre class="mermaid"><code>    MUNDO FÍSICO
+    ↓  
+    SENSOR → MICROCONTROLADOR → ACTUADOR
+    ↓
+    MUNDO FÍSICO</code></pre>
+<blockquote>
+<p><em>Los sensores permiten medir. Los actuadores permiten actuar. El
+programa decide qué hacer con la información.</em></p>
+</blockquote>
+<hr />
+<h2 id="actividad-1-diseñá-un-sistema-embebido">Actividad 1: Diseñá un
+sistema embebido</h2>
+<p>Armar grupos de 3 o 4 alumnos. Cada grupo debe elegir uno de estos
+problemas:</p>
+<h3 id="opción-a-invernadero-automático">Opción A: Invernadero
+automático</h3>
+<p>El sistema debe controlar las condiciones de un invernadero.</p>
+<p><strong>Preguntas:</strong> * ¿Qué necesita medir? * ¿Qué sensores
+usaría? * ¿Qué decisiones debería tomar? * ¿Qué actuadores
+utilizaría?</p>
+<h3 id="opción-b-sistema-de-alarma">Opción B: Sistema de alarma</h3>
+<p>Debe detectar si alguien ingresa a un lugar.</p>
+<p><strong>Preguntas:</strong> * ¿Qué información recibe? * ¿Qué sensor
+podría utilizar? * ¿Qué sucede cuando detecta movimiento? * ¿Cómo
+avisa?</p>
+<h3 id="opción-c-semáforo-inteligente">Opción C: Semáforo
+inteligente</h3>
+<p>Debe controlar el tránsito.</p>
+<p><strong>Preguntas:</strong> * ¿Cuáles son las entradas? * ¿Cuáles son
+las salidas? * ¿Qué decisiones debe tomar? * ¿Cómo podría detectar que
+hay muchos autos?</p>
+<h3 id="opción-d-riego-automático">Opción D: Riego automático</h3>
+<p>Debe regar una planta cuando la tierra está seca.</p>
+<p>El grupo debe completar:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Elemento</th>
+<th style="text-align: left;">Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Problema</strong></td>
+<td style="text-align: left;">¿Qué queremos resolver?</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Entrada</strong></td>
+<td style="text-align: left;">¿Qué información recibe?</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sensor</strong></td>
+<td style="text-align: left;">¿Qué utiliza para medir?</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Procesamiento</strong></td>
+<td style="text-align: left;">¿Qué decisión toma?</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Salida</strong></td>
+<td style="text-align: left;">¿Qué acción realiza?</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Actuador</strong></td>
+<td style="text-align: left;">¿Qué elemento actúa?</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="desafío-diseñá-un-sistema-embebido-para-resolver-un-problema-cotidiano">Desafío:
+Diseñá un sistema embebido para resolver un problema cotidiano</h2>
+<p>Pensá en algún <strong>problema o situación de tu vida
+cotidiana</strong> que podría resolverse o mejorarse utilizando
+tecnología.</p>
+<p>Diseñá un <strong>sistema embebido</strong> que pueda ayudar a
+resolver ese problema:</p>
+<ol type="1">
+<li>¿Qué problema querés resolver?</li>
+<li>¿Cómo funcionaría tu sistema?</li>
+<li>¿Qué información debería recibir? <em>(Entradas o
+sensores)</em></li>
+<li>¿Qué procesaría o decidiría el microcontrolador?</li>
+<li>¿Qué acción realizaría? <em>(Salida o actuador)</em></li>
+<li>Realizá un esquema simple utilizando el modelo:</li>
+</ol>
+<pre class="mermaid"><code>    ENTRADA → PROCESAMIENTO → SALIDA</code></pre>
+<p>Finalmente, agregá un <strong>dibujo o diagrama</strong> de cómo
+imaginás tu sistema.</p>
+</body>
+</html>
