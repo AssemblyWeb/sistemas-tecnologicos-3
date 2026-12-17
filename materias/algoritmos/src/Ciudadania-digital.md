@@ -1,11 +1,12 @@
 ---
 title: "Módulo 01 — Ciudadania Digital"
 subtitle: "Ciudadania digital"
-author: "Alfio Perino"
+author: "Prof. Alfio Perino"
 lang: es
 ---
-
+::: {.solo-pantalla}
 [← Volver a la portada](../../../index.html)
+:::
 
 # Identidad digital
 

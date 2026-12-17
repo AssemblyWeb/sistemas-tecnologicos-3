@@ -1,5 +1,21 @@
+---
+title: "Módulo 01 — Sistemas embebidos y sensores"
+subtitle: "Sistemas embebidos y sensores"
+author: "Prof. Alfio Perino"
+lang: es
+---
+::: {.solo-pantalla}
+[← Volver a la portada](../../../index.html)
+:::
+
 # Conceptos de sistemas embebidos y sensores
 
+
+## Definición de Sistema Embebido
+
+Un **Sistema Embebido** (o sistema integrado) es una combinación de hardware electrónico (procesadores, memorias, sensores, actuadores) y software especial denominado *firmware*, concebida para ejecutar una función única, dedicada y específica de forma autónoma.
+
+A diferencia de una computadora personal (PC) o un smartphone —diseñados para ejecutar un número indeterminado de aplicaciones generales—, un sistema embebido vive "dentro" del objeto que controla. Su universo empieza y termina en las fronteras del circuito impreso: procesa entradas físicas locales (la pulsación de un botón, la temperatura de un motor), aplica un algoritmo lógico y genera una respuesta física (activar un relé, girar un motor, encender un LED).
 ¿Dónde hay computadoras que no parecen computadoras? ¿Cuántos sistemas con “inteligencia” usamos antes de llegar a la escuela?
 
 | Dispositivo | Clasificación | Motivo |
@@ -21,12 +37,6 @@
 
 ---
 
-## Definición de Sistema Embebido
-
-Un **Sistema Embebido** (o sistema integrado) es una combinación de hardware electrónico (procesadores, memorias, sensores, actuadores) y software especial denominado *firmware*, concebida para ejecutar una función única, dedicada y específica de forma autónoma.
-
-A diferencia de una computadora personal (PC) o un smartphone —diseñados para ejecutar un número indeterminado de aplicaciones generales—, un sistema embebido vive "dentro" del objeto que controla. Su universo empieza y termina en las fronteras del circuito impreso: procesa entradas físicas locales (la pulsación de un botón, la temperatura de un motor), aplica un algoritmo lógico y genera una respuesta física (activar un relé, girar un motor, encender un LED).
-
 ### ¿Computadora común o sistema embebido?
 
 | Característica | Computadora de propósito general / PC | Sistema embebido |
@@ -45,56 +55,6 @@ A diferencia de una computadora personal (PC) o un smartphone —diseñados para
 ## Estructura lógica de un sistema embebido
 
 ```mermaid
-flowchart LR
-    A[ENTRADA] --> B[PROCESAMIENTO] --> C[SALIDA]
-# Conceptos de sistemas embebidos y sensores
-
-¿Dónde hay computadoras que no parecen computadoras? ¿Cuántos sistemas con “inteligencia” usamos antes de llegar a la escuela?
-
-| Dispositivo | Clasificación | Motivo |
-| :--- | :--- | :--- |
-| **Microondas** | Sistema Embebido | Función única, dedicada y específica. |
-| **Lavarropas** | Sistema Embebido | Función dedicada y autónoma. |
-| **Semáforo** | Sistema Embebido | Ejecuta una secuencia lógica fija y dedicada. |
-| **Ascensor** | Sistema Embebido | Operación dedicada al control del movimiento. |
-| **Aire acondicionado** | Sistema Embebido | Control de temperatura con lógica fija. |
-| **Reloj digital** | Sistema Embebido | Función específica de medición de tiempo. |
-| **Impresora** | Sistema Embebido | Función dedicada a la gestión de impresión. |
-| **Router Wi-Fi** | Sistema Embebido | Función dedicada a la gestión de red. |
-| **Alarma** | Sistema Embebido | Función específica de monitoreo y alerta. |
-| **Automóvil** | Sistema Embebido* | Contiene múltiples sistemas embebidos (ej. ABS). |
-| **Celular** | Computadora General | Ejecuta un número indeterminado de aplicaciones generales. |
-| **Smart TV** | Computadora General | Capacidad de ejecutar sistemas operativos y diversas apps. |
-
-> *\*Nota: El automóvil se clasifica aquí como un sistema embebido porque, aunque es complejo, su operación central se basa en múltiples unidades de control (sistemas embebidos) dedicadas a tareas específicas como el frenado o la inyección.*
-
----
-
-## Definición de Sistema Embebido
-
-Un **Sistema Embebido** (o sistema integrado) es una combinación de hardware electrónico (procesadores, memorias, sensores, actuadores) y software especial denominado *firmware*, concebida para ejecutar una función única, dedicada y específica de forma autónoma.
-
-A diferencia de una computadora personal (PC) o un smartphone —diseñados para ejecutar un número indeterminado de aplicaciones generales—, un sistema embebido vive "dentro" del objeto que controla. Su universo empieza y termina en las fronteras del circuito impreso: procesa entradas físicas locales (la pulsación de un botón, la temperatura de un motor), aplica un algoritmo lógico y genera una respuesta física (activar un relé, girar un motor, encender un LED).
-
-### ¿Computadora común o sistema embebido?
-
-| Característica | Computadora de propósito general / PC | Sistema embebido |
-| :--- | :--- | :--- |
-| **Objetivo** | Realiza muchas tareas diferentes. | Está diseñado para realizar una tarea específica y dedicada. |
-| **Software** | El usuario puede instalar y ejecutar diferentes programas. | Normalmente ejecuta un software o programa determinado. |
-| **Interfaz de usuario** | Generalmente utiliza teclado, pantalla, mouse, etc. | Puede no tener una interfaz visible para el usuario. |
-| **Multitarea** | Puede ejecutar varios programas al mismo tiempo. | Generalmente se concentra en una función específica. |
-| **Consumo y tamaño** | Mayor consumo de energía y tamaño más grande. | Muy bajo consumo y tamaño compacto. |
-| **Sistema operativo** | Windows, Linux, macOS, entre otros. | Puede funcionar sin sistema operativo (*bare-metal*) o utilizar un RTOS. |
-| **Costo** | Generalmente más alto. | Bajo o muy bajo, dependiendo del dispositivo. |
-| **Ejemplos** | PC de escritorio, notebook. | Arduino, ESP32, lavarropas automático, microondas, sistema de alarma. |
-
----
-
-## Estructura lógica de un sistema embebido
-
-```mermaid
-flowchart LR
     A[ENTRADA] --> B[PROCESAMIENTO] --> C[SALIDA]
 ```
 
@@ -131,8 +91,7 @@ Es la acción que realiza el sistema.
 *¿Cómo funcionaría una luz que se enciende automáticamente cuando oscurece?*
 
 ```mermaid
-flowchart LR
-    A[Sensor de luz] --> B[Microcontrolador] --> C[Lámpara]
+    Sensor de luz --> Microcontrolador --> Lámpara
 ```
 
 Y luego agregá el programa:
@@ -184,11 +143,11 @@ Permiten que el sistema **actúe sobre el mundo físico**.
 ### Esquema de interacción
 
 ```mermaid
-flowchart TD
-    MF1[MUNDO FÍSICO] --> S[SENSOR]
-    S --> M[MICROCONTROLADOR]
-    M --> A[ACTUADOR]
-    A --> MF2[MUNDO FÍSICO]
+    MUNDO FÍSICO
+    ↓  
+    SENSOR → MICROCONTROLADOR → ACTUADOR
+    ↓
+    MUNDO FÍSICO
 ```
 
 > *Los sensores permiten medir. Los actuadores permiten actuar. El programa decide qué hacer con la información.*
@@ -256,8 +215,7 @@ Diseñá un **sistema embebido** que pueda ayudar a resolver ese problema:
 6. Realizá un esquema simple utilizando el modelo:
 
 ```mermaid
-flowchart LR
-    E[ENTRADA] --> P[PROCESAMIENTO] --> S[SALIDA]
+    ENTRADA → PROCESAMIENTO → SALIDA
 ```
 
 Finalmente, agregá un **dibujo o diagrama** de cómo imaginás tu sistema.
