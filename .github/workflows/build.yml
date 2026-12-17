@@ -3,7 +3,7 @@ name: Build study materials
 on:
   push:
     branches:
-      - main
+      - master
     paths:
       - index.md
       - '**/src/*.md'
