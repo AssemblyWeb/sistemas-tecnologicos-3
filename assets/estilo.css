@@ -146,6 +146,10 @@ tr:nth-child(even) {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
+  #title-block-header,
+  .solo-pantalla {
+    display: none !important;
+  }
 }
 
 @media screen and (max-width: 600px) {
@@ -157,8 +161,4 @@ tr:nth-child(even) {
   h1 {
     font-size: 1.8rem;
   }
-}
-#title-block-header,
-.solo-pantalla {
-  display: none !important;
 }
