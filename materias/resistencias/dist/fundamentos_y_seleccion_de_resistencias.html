@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>fundamentos_y_seleccion_de_resistencias</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">:root {
+color-scheme: light;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+color: #24292f;
+background: #ffffff;
+line-height: 1.65;
+}
+body {
+box-sizing: border-box;
+max-width: 900px;
+margin: 0 auto;
+padding: 2rem;
+}
+h1,
+h2,
+h3,
+h4 {
+line-height: 1.25;
+margin-top: 1.8em;
+}
+h1 {
+border-bottom: 1px solid #d8dee4;
+padding-bottom: 0.35em;
+}
+a {
+color: #0969da;
+text-decoration: none;
+}
+a:hover {
+text-decoration: underline;
+}
+img {
+max-width: 100%;
+height: auto;
+}
+blockquote {
+margin: 1.25rem 0;
+padding: 0.75rem 1rem;
+border-left: 4px solid #0969da;
+background: #f6f8fa;
+color: #57606a;
+}
+pre,
+code {
+font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+code {
+padding: 0.15em 0.35em;
+border-radius: 4px;
+background: #f6f8fa;
+font-size: 0.9em;
+}
+pre {
+overflow-x: auto;
+padding: 1rem;
+border: 1px solid #d8dee4;
+border-radius: 6px;
+background: #f6f8fa;
+line-height: 1.45;
+}
+pre code {
+padding: 0;
+background: transparent;
+}
+table {
+display: block;
+width: 100%;
+overflow-x: auto;
+border-collapse: collapse;
+}
+th,
+td {
+padding: 0.55rem 0.75rem;
+border: 1px solid #d8dee4;
+text-align: left;
+}
+th {
+background: #f6f8fa;
+}
+tr:nth-child(even) {
+background: #fbfcfd;
+}
+@page {
+size: A4;
+margin: 20mm 18mm 22mm;
+@bottom-right {
+color: #57606a;
+font-size: 9pt;
+content: "Página " counter(page) " de " counter(pages);
+}
+}
+@media print {
+body {
+max-width: none;
+margin: 0;
+padding: 0;
+font-size: 10.5pt;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+pre,
+blockquote,
+table,
+img {
+break-inside: avoid;
+}
+h1,
+h2,
+h3,
+h4 {
+break-after: avoid;
+}
+thead {
+display: table-header-group;
+}
+tr {
+break-inside: avoid;
+}
+pre {
+white-space: pre-wrap;
+overflow-wrap: anywhere;
+}
+#title-block-header,
+.solo-pantalla {
+display: none !important;
+}
+}
+@media screen and (max-width: 600px) {
+body {
+padding: 1rem;
+font-size: 0.98rem;
+}
+h1 {
+font-size: 1.8rem;
+}
+}</style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#fundamentos-y-selección-de-resistencias" id="toc-fundamentos-y-selección-de-resistencias">Fundamentos y selección
+de resistencias</a>
+<ul>
+<li><a href="#qué-es-una-resistencia" id="toc-qué-es-una-resistencia">1.
+¿Qué es una resistencia?</a></li>
+<li><a href="#código-de-colores-cómo-saber-el-valor-de-una-resistencia" id="toc-código-de-colores-cómo-saber-el-valor-de-una-resistencia">2.
+Código de colores: ¿cómo saber el valor de una resistencia?</a>
+<ul>
+<li><a href="#tabla-universal-del-código-de-colores" id="toc-tabla-universal-del-código-de-colores">Tabla universal del
+código de colores</a></li>
+<li><a href="#cómo-se-lee-una-resistencia-de-4-bandas" id="toc-cómo-se-lee-una-resistencia-de-4-bandas">¿Cómo se lee una
+resistencia de 4 bandas?</a></li>
+</ul></li>
+<li><a href="#cómo-elegir-las-resistencias-según-su-función-en-nodos-embebidos" id="toc-cómo-elegir-las-resistencias-según-su-función-en-nodos-embebidos">3.
+¿Cómo elegir las resistencias según su función en nodos embebidos?</a>
+<ul>
+<li><a href="#protección-de-leds-limitadoras-de-corriente" id="toc-protección-de-leds-limitadoras-de-corriente">3.1. Protección de
+leds (limitadoras de corriente)</a></li>
+<li><a href="#fijación-de-estado-lógico-resistencias-pull-up-y-pull-down" id="toc-fijación-de-estado-lógico-resistencias-pull-up-y-pull-down">3.2.
+Fijación de estado lógico (resistencias <em>pull-up</em> y
+<em>pull-down</em>)</a></li>
+<li><a href="#adaptación-de-tensión-para-sensores-divisor-de-tensión" id="toc-adaptación-de-tensión-para-sensores-divisor-de-tensión">3.3.
+Adaptación de tensión para sensores (divisor de tensión)</a></li>
+</ul></li>
+<li><a href="#resumen-de-colores-para-el-taller-técnico" id="toc-resumen-de-colores-para-el-taller-técnico">4. Resumen de colores
+para el taller técnico</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="fundamentos-y-selección-de-resistencias">Fundamentos y selección
+de resistencias</h1>
+<h2 id="qué-es-una-resistencia">1. ¿Qué es una resistencia?</h2>
+<p>Una resistencia (o <em>resistor</em>) es un componente electrónico
+básico y pasivo cuya función principal es oponerse al paso de la
+corriente eléctrica dentro de un circuito. Al dificultar el paso de los
+electrones, la resistencia nos permite controlar cuánta corriente fluye
+por un camino específico y ajustar los niveles de tensión (voltaje) en
+diferentes puntos del circuito.</p>
+<p><strong>Analogía hidráulica:</strong> Imagina un caño por el que
+circula agua. La corriente eléctrica (<span class="math inline"><em>I</em></span>) es el caudal de agua, la tensión
+(<span class="math inline"><em>V</em></span>) es la presión que empuja
+el agua, y la resistencia (<span class="math inline"><em>R</em></span>)
+es una angostura o estrangulamiento en el caño. Si achicas el paso del
+caño, pasa menos caudal de agua. De la misma forma, a mayor resistencia
+eléctrica, menor corriente fluye.</p>
+<figure>
+<img role="img" aria-label="Diagrama de la analogía hidráulica" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNDgwIiB3aWR0aD0iOTAwIiBoZWlnaHQ9IjQ4MCIgc3R5bGU9ImZvbnQtZmFtaWx5OiAnU2Vnb2UgVUknLCBSb2JvdG8sIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWY7Ij4KICA8ZGVmcz4KICAgIDwhLS0gR3JhZGllbnRlcyBwYXJhIGVsIGFndWEgLS0+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9IndhdGVyR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojNGZjM2Y3O3N0b3Atb3BhY2l0eToxIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwMjg4ZDE7c3RvcC1vcGFjaXR5OjEiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ3YXRlclBpcGVHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMyOWI2ZjY7c3RvcC1vcGFjaXR5OjEiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDI4OGQxO3N0b3Atb3BhY2l0eToxIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwMTU3OWI7c3RvcC1vcGFjaXR5OjEiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPCEtLSBHcmFkaWVudGUgbWV0w6FsaWNvIHBhcmEgdHViZXLDrWEgLS0+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBpcGVCb3JkZXJHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM5MGE0YWU7c3RvcC1vcGFjaXR5OjEiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzQ1NWE2NDtzdG9wLW9wYWNpdHk6MSIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8IS0tIFNvbWJyYSBzdWF2ZSAtLT4KICAgIDxmaWx0ZXIgaWQ9InNoYWRvdyIgeD0iLTUlIiB5PSItNSUiIHdpZHRoPSIxMTAlIiBoZWlnaHQ9IjExMCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIxIiBkeT0iMiIgc3RkRGV2aWF0aW9uPSIyIiBmbG9vZC1vcGFjaXR5PSIwLjE1Ii8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CgogIDwhLS0gRm9uZG8gLS0+CiAgPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI0ODAiIGZpbGw9IiNmOGZhZmMiIHJ4PSIxMiIvPgoKICA8IS0tIFTDrXR1bG8gcHJpbmNpcGFsIC0tPgogIDx0ZXh0IHg9IjExNSIgeT0iNDIiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMwZjE3MmEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlZvbHRhamU8L3RleHQ+CiAgPHRleHQgeD0iMTE1IiB5PSI2NCIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzQ3NTU2OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+KHZvbHRhamUgbyBwcmVzacOzbik8L3RleHQ+CgogIDwhLS0gRXRpcXVldGEgMSAtLT4KICA8ZyBmaWx0ZXI9InVybCgjc2hhZG93KSI+CiAgICA8cmVjdCB4PSIyMjAiIHk9IjI1IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2ZlZjA4YSIgc3Ryb2tlPSIjZWFiMzA4IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogICAgPHRleHQgeD0iMzI1IiB5PSI0NiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzg1NGQwZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MS4gQWx0YSB0ZW5zacOzbiAodm9sdGFqZSk8L3RleHQ+CiAgPC9nPgoKICA8IS0tIEV0aXF1ZXRhIDIgLS0+CiAgPGcgZmlsdGVyPSJ1cmwoI3NoYWRvdykiPgogICAgPHJlY3QgeD0iNDY1IiB5PSIyMCIgd2lkdGg9IjIyNSIgaGVpZ2h0PSI1OCIgcng9IjgiIGZpbGw9IiNmZWUyZTIiIHN0cm9rZT0iI2VmNDQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgIDx0ZXh0IHg9IjU3NyIgeT0iNDAiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM5OTFiMWIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjIuIFJlc3RyaWNjacOzbiAocmVzaXN0ZW5jaWEpOjwvdGV4dD4KICAgIDx0ZXh0IHg9IjU3NyIgeT0iNTYiIGZvbnQtc2l6ZT0iMTEuNSIgZmlsbD0iIzdmMWQxZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RWwgZXN0cmVjaGFtaWVudG8gZGVsIHR1Ym88L3RleHQ+CiAgICA8dGV4dCB4PSI1NzciIHk9IjcwIiBmb250LXNpemU9IjExLjUiIGZpbGw9IiM3ZjFkMWQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmRpZmljdWx0YSBlbCBwYXNvIGRlbCBhZ3VhLjwvdGV4dD4KICA8L2c+CgogIDwhLS0gVHViZXLDrWEgZGUgcmV0b3JubyBpbmZlcmlvciAtLT4KICA8cGF0aCBkPSJNIDgwIDI4MCBMIDgwIDM0NSBDIDgwIDM4NSwgMjUwIDM4NSwgMjUwIDM0NSBMIDI1MCAyNDUgTCAxODAgMjQ1IEwgMTgwIDMyMCBDIDE4MCAzMzUsIDEzMCAzMzUsIDEzMCAzMjAgTCAxMzAgMjgwIFoiIGZpbGw9InVybCgjd2F0ZXJQaXBlR3JhZCkiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIzIi8+CgogIDwhLS0gVGFucXVlIGRlIGFndWEgKGRlcMOzc2l0bykgLS0+CiAgPGcgZmlsdGVyPSJ1cmwoI3NoYWRvdykiPgogICAgPCEtLSBDdWVycG8gZGVsIHRhbnF1ZSAtLT4KICAgIDxyZWN0IHg9IjM1IiB5PSI4NSIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIyMDAiIHJ4PSIxMiIgZmlsbD0iI2UyZThmMCIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjMuNSIvPgogICAgPCEtLSBBZ3VhIGRlbnRybyBkZWwgdGFucXVlIC0tPgogICAgPHJlY3QgeD0iMzgiIHk9IjEyNSIgd2lkdGg9IjE1NCIgaGVpZ2h0PSIxNTciIHJ4PSI4IiBmaWxsPSJ1cmwoI3dhdGVyR3JhZCkiLz4KICAgIDwhLS0gU3VwZXJmaWNpZSBkZWwgYWd1YSAoZWxpcHNlKSAtLT4KICAgIDxlbGxpcHNlIGN4PSIxMTUiIGN5PSIxMjUiIHJ4PSI3NyIgcnk9IjEyIiBmaWxsPSIjODFkNGZhIiBzdHJva2U9IiMwMjg4ZDEiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgICA8IS0tIFRhcGEgc3VwZXJpb3IgZGVsIHRhbnF1ZSAtLT4KICAgIDxlbGxpcHNlIGN4PSIxMTUiIGN5PSI4NSIgcng9IjgwIiByeT0iMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KICAgIDwhLS0gQnVyYnVqYXMgLyBwYXJ0w61jdWxhcyAtLT4KICAgIDxjaXJjbGUgY3g9IjcwIiBjeT0iMTcwIiByPSIzIiBmaWxsPSIjZTBmMmZlIiBvcGFjaXR5PSIwLjciLz4KICAgIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjIxMCIgcj0iNCIgZmlsbD0iI2UwZjJmZSIgb3BhY2l0eT0iMC42Ii8+CiAgICA8Y2lyY2xlIGN4PSI5NSIgY3k9IjI0MCIgcj0iMi41IiBmaWxsPSIjZTBmMmZlIiBvcGFjaXR5PSIwLjgiLz4KICAgIDxjaXJjbGUgY3g9IjEzMCIgY3k9IjE2MCIgcj0iMy41IiBmaWxsPSIjZTBmMmZlIiBvcGFjaXR5PSIwLjUiLz4KICAgIDwhLS0gVGV4dG8gZGVsIHRhbnF1ZSAtLT4KICAgIDx0ZXh0IHg9IjExNSIgeT0iMTk1IiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWx0ZXI9InVybCgjc2hhZG93KSI+RGVww7NzaXRvIGRlIGFndWE8L3RleHQ+CiAgICA8dGV4dCB4PSIxMTUiIHk9IjIxMyIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2UwZjJmZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+KGFsdGEgcHJlc2nDs24pPC90ZXh0PgogIDwvZz4KCiAgPCEtLSBUdWJlcsOtYSBwcmluY2lwYWwgaG9yaXpvbnRhbCAtLT4KICA8IS0tIFNlZ21lbnRvIDEgKGFuY2hvOiBhbHRhIGNvcnJpZW50ZSkgLS0+CiAgPHJlY3QgeD0iMTk1IiB5PSIxNDUiIHdpZHRoPSIyNDUiIGhlaWdodD0iOTAiIGZpbGw9InVybCgjd2F0ZXJQaXBlR3JhZCkiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KICA8IS0tIEJyaWRhIGl6cXVpZXJkYSAtLT4KICA8cmVjdCB4PSIxOTAiIHk9IjEzOCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwNCIgcng9IjMiIGZpbGw9IiM2NDc0OGIiIHN0cm9rZT0iIzFlMjkzYiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPCEtLSBCcmlkYSBjZW50cmFsIC0tPgogIDxyZWN0IHg9IjQzNCIgeT0iMTM4IiB3aWR0aD0iMTQiIGhlaWdodD0iMTA0IiByeD0iMyIgZmlsbD0iIzY0NzQ4YiIgc3Ryb2tlPSIjMWUyOTNiIiBzdHJva2Utd2lkdGg9IjIiLz4KCiAgPCEtLSBTZWdtZW50byAyIChlc3RyZWNoYW1pZW50byAvIHJlc2lzdGVuY2lhKSAtLT4KICA8cGF0aCBkPSJNIDQ0OCAxNDUgTCA1MjAgMTc1IEwgNTgwIDE3NSBMIDY1MCAxNDUgTCA2NTAgMjM1IEwgNTgwIDIwNSBMIDUyMCAyMDUgTCA0NDggMjM1IFoiIGZpbGw9InVybCgjd2F0ZXJQaXBlR3JhZCkiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KCiAgPCEtLSBTZWdtZW50byAzIChkZWxnYWRvOiBiYWphIGNvcnJpZW50ZSkgLS0+CiAgPHBhdGggZD0iTSA2NTAgMTc1IEwgNzgwIDE3NSBRIDgyNSAxNzUsIDgyNSAyMjAgTCA4MjUgMjQ1IEwgODAwIDI0NSBMIDgwMCAyMjAgUSA4MDAgMjAwLCA3ODAgMjAwIEwgNjUwIDIwMCBaIiBmaWxsPSJ1cmwoI3dhdGVyUGlwZUdyYWQpIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMy41Ii8+CgogIDwhLS0gQ2hvcnJvIGRlIGFndWEgY2F5ZW5kbyAtLT4KICA8cGF0aCBkPSJNIDgwMyAyNDUgUSA4MTIgMjcwLCA4MTIgMjk1IEwgODI0IDI5NSBRIDgyNCAyNzAsIDgyMiAyNDUgWiIgZmlsbD0iIzM4YmRmOCIgb3BhY2l0eT0iMC45Ii8+CgogIDwhLS0gUmVjaXBpZW50ZSBkZSBzYWxpZGEgLS0+CiAgPGcgZmlsdGVyPSJ1cmwoI3NoYWRvdykiPgogICAgPHJlY3QgeD0iNzgwIiB5PSIyOTAiIHdpZHRoPSI2NiIgaGVpZ2h0PSI0NSIgcng9IjQiIGZpbGw9IiNlMmU4ZjAiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDxyZWN0IHg9Ijc4MiIgeT0iMzEwIiB3aWR0aD0iNjIiIGhlaWdodD0iMjMiIHJ4PSIyIiBmaWxsPSIjMDI4OGQxIi8+CiAgICA8ZWxsaXBzZSBjeD0iODEzIiBjeT0iMzEwIiByeD0iMzEiIHJ5PSI1IiBmaWxsPSIjN2RkM2ZjIi8+CiAgPC9nPgoKICA8IS0tIEFicmF6YWRlcmEgLyByZXN0cmljY2nDs24gZW4gZWwgY3VlbGxvIGRlIGJvdGVsbGEgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTMwLCAxNjUpIiBmaWx0ZXI9InVybCgjc2hhZG93KSI+CiAgICA8IS0tIEJhbmRhIGRlIHN1amVjacOzbiAocm9qYSBwYXJhIGRlc3RhY2FyKSAtLT4KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI1MCIgcng9IjYiIGZpbGw9IiNlZjQ0NDQiIHN0cm9rZT0iIzk5MWIxYiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDxsaW5lIHgxPSIxMCIgeTE9IjAiIHgyPSIxMCIgeTI9IjUwIiBzdHJva2U9IiNmY2E1YTUiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPGxpbmUgeDE9IjIwIiB5MT0iMCIgeDI9IjIwIiB5Mj0iNTAiIHN0cm9rZT0iI2ZjYTVhNSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8bGluZSB4MT0iMzAiIHkxPSIwIiB4Mj0iMzAiIHkyPSI1MCIgc3Ryb2tlPSIjZmNhNWE1IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDwhLS0gVsOhbHZ1bGEgLyB0b3JuaWxsbyBzdXBlcmlvciAtLT4KICAgIDxyZWN0IHg9IjEyIiB5PSItMTQiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNCIgcng9IjIiIGZpbGw9IiM5NGEzYjgiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8cmVjdCB4PSIyIiB5PSItMjIiIHdpZHRoPSIzNiIgaGVpZ2h0PSI4IiByeD0iNCIgZmlsbD0iI2RjMjYyNiIgc3Ryb2tlPSIjN2YxZDFkIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8L2c+CgogIDwhLS0gRmxlY2hhcyBkZSBmbHVqbyAtLT4KICA8IS0tIERlc2RlIHRhbnF1ZSBhIHR1YmVyw61hIC0tPgogIDxwYXRoIGQ9Ik0gMTYwIDE3NSBMIDE4NSAxNzUgTCAxODUgMTY3IEwgMjA1IDE4MCBMIDE4NSAxOTMgTCAxODUgMTg1IEwgMTYwIDE4NSBaIiBmaWxsPSIjZmVmMDhhIiBzdHJva2U9IiNjYThhMDQiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHBhdGggZD0iTSAxNjAgMjA1IEwgMTg1IDIwNSBMIDE4NSAxOTcgTCAyMDUgMjEwIEwgMTg1IDIyMyBMIDE4NSAyMTUgTCAxNjAgMjE1IFoiIGZpbGw9IiNmZWYwOGEiIHN0cm9rZT0iI2NhOGEwNCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8IS0tIEVuIGVsIHNlZ21lbnRvIDEgLS0+CiAgPHBhdGggZD0iTSAzNTUgMTg1IEwgNDA1IDE4NSBMIDQwNSAxNzUgTCA0MjggMTkwIEwgNDA1IDIwNSBMIDQwNSAxOTUgTCAzNTUgMTk1IFoiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzAzNjlhMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8IS0tIEVuIGxhIHNhbGlkYSAtLT4KICA8cGF0aCBkPSJNIDcwNSAxODQgTCA3MzUgMTg0IEwgNzM1IDE3OCBMIDc1MCAxODcuNSBMIDczNSAxOTcgTCA3MzUgMTkxIEwgNzA1IDE5MSBaIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMwMzY5YTEiIHN0cm9rZS13aWR0aD0iMSIvPgogIDwhLS0gRW4gZWwgY29kbyBkZSByZXRvcm5vIC0tPgogIDxwYXRoIGQ9Ik0gMTIwIDM1MCBRIDE3MCAzNzAsIDIxMCAzMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZlZjA4YSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cG9seWdvbiBwb2ludHM9IjIxNSwzMjUgMjAwLDMyOCAyMDksMzQwIiBmaWxsPSIjZmVmMDhhIi8+CgogIDwhLS0gTWVkaWRvcmVzIGRlIHByZXNpw7NuIChtYW7Ds21ldHJvcykgLS0+CiAgPCEtLSBNYW7Ds21ldHJvIDEgKGl6cXVpZXJkYSAtIGFsdGEgcHJlc2nDs24pIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI2MCwgMTE1KSIgZmlsdGVyPSJ1cmwoI3NoYWRvdykiPgogICAgPHJlY3QgeD0iLTQiIHk9IjE4IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNCIgZmlsbD0iIzY0NzQ4YiIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogICAgPGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjIyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8cGF0aCBkPSJNIC0xNCA4IEEgMTYgMTYgMCAxIDEgMTQgOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjQiLz4KICAgIDxwYXRoIGQ9Ik0gNCAtMTUgQSAxNiAxNiAwIDAgMSAxNCA4IiBmaWxsPSJub25lIiBzdHJva2U9IiNlZjQ0NDQiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPGxpbmUgeDE9IjAiIHkxPSIwIiB4Mj0iMTEiIHkyPSItMTAiIHN0cm9rZT0iI2RjMjYyNiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjMiIGZpbGw9IiMwZjE3MmEiLz4KICA8L2c+CiAgPHRleHQgeD0iMjYwIiB5PSI3NiIgZm9udC1zaXplPSIxMS41IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMzM0MTU1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5NZWRpZG9yPC90ZXh0PgogIDx0ZXh0IHg9IjI2MCIgeT0iODkiIGZvbnQtc2l6ZT0iMTEuNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzMzNDE1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ZGUgcHJlc2nDs248L3RleHQ+CgogIDwhLS0gTWFuw7NtZXRybyAyIChhbnRlcyBkZSBsYSByZXN0cmljY2nDs24pIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ3NSwgMTI4KSIgZmlsdGVyPSJ1cmwoI3NoYWRvdykiPgogICAgPHJlY3QgeD0iLTMiIHk9IjE0IiB3aWR0aD0iNiIgaGVpZ2h0PSIxNCIgZmlsbD0iIzY0NzQ4YiIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogICAgPGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjE4IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBhdGggZD0iTSAtMTEgNiBBIDEzIDEzIDAgMSAxIDExIDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8bGluZSB4MT0iMCIgeTE9IjAiIHgyPSI4IiB5Mj0iLTgiIHN0cm9rZT0iI2RjMjYyNiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSIyLjUiIGZpbGw9IiMwZjE3MmEiLz4KICA8L2c+CgogIDwhLS0gTWFuw7NtZXRybyAzIChkZXNwdcOpcyBkZSBsYSByZXN0cmljY2nDs24pIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYyNSwgMTI4KSIgZmlsdGVyPSJ1cmwoI3NoYWRvdykiPgogICAgPHJlY3QgeD0iLTMiIHk9IjE0IiB3aWR0aD0iNiIgaGVpZ2h0PSIxNCIgZmlsbD0iIzY0NzQ4YiIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogICAgPGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjE4IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBhdGggZD0iTSAtMTEgNiBBIDEzIDEzIDAgMSAxIDExIDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8bGluZSB4MT0iMCIgeTE9IjAiIHgyPSItNyIgeTI9Ii03IiBzdHJva2U9IiMwMjg4ZDEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8Y2lyY2xlIGN4PSIwIiBjeT0iMCIgcj0iMi41IiBmaWxsPSIjMGYxNzJhIi8+CiAgPC9nPgoKICA8IS0tIENhdWRhbMOtbWV0cm8gKGRlcmVjaGEpIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDczMCwgMTQwKSIgZmlsdGVyPSJ1cmwoI3NoYWRvdykiPgogICAgPHJlY3QgeD0iLTQiIHk9IjE4IiB3aWR0aD0iOCIgaGVpZ2h0PSIxOCIgZmlsbD0iIzY0NzQ4YiIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogICAgPGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjIwIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8Y2lyY2xlIGN4PSIwIiBjeT0iMCIgcj0iMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjMsMiIvPgogICAgPGxpbmUgeDE9IjAiIHkxPSIwIiB4Mj0iLTkiIHkyPSI1IiBzdHJva2U9IiMwMjg4ZDEiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSIzIiBmaWxsPSIjMGYxNzJhIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjczMCIgeT0iMTEyIiBmb250LXNpemU9IjExLjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMzMzQxNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNhdWRhbMOtbWV0cm88L3RleHQ+CgogIDwhLS0gRXRpcXVldGFzIGludGVybmFzIHNvYnJlIGxhcyB0dWJlcsOtYXMgLS0+CiAgPHRleHQgeD0iMjcwIiB5PSIxODIiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZWYwOGEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbHRlcj0idXJsKCNzaGFkb3cpIj5Wb2x0YWplPC90ZXh0PgogIDx0ZXh0IHg9IjI3MCIgeT0iMTk4IiBmb250LXNpemU9IjExLjUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPihwcmVzacOzbik8L3RleHQ+CiAgPHRleHQgeD0iMjcwIiB5PSIyMTYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZWYwOGEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnZvbHRpb3MgKFYpPC90ZXh0PgoKICA8dGV4dCB4PSIzNjUiIHk9IjEzMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzAzNjlhMSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q2F1ZGFsIGdyYW5kZTwvdGV4dD4KICA8dGV4dCB4PSIzNjUiIHk9IjE0MyIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzQ3NTU2OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+KGNvcnJpZW50ZSBhbHRhKTwvdGV4dD4KCiAgPHRleHQgeD0iMzc1IiB5PSIyNTgiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwMjg4ZDEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmFtcGVyaW9zIChBKTwvdGV4dD4KCiAgPCEtLSBFdGlxdWV0YSByZXNpc3RlbmNpYSBpbmZlcmlvciAtLT4KICA8ZyBmaWx0ZXI9InVybCgjc2hhZG93KSI+CiAgICA8cmVjdCB4PSI0ODUiIHk9IjI0NSIgd2lkdGg9IjEzMCIgaGVpZ2h0PSI0NCIgcng9IjgiIGZpbGw9IiMxZTI5M2IiIHN0cm9rZT0iIzBmMTcyYSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8dGV4dCB4PSI1NTAiIHk9IjI2NCIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI2ZjYTVhNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UmVzaXN0ZW5jaWE8L3RleHQ+CiAgICA8dGV4dCB4PSI1NTAiIHk9IjI4MCIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2UyZThmMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+KHJlc3RyaWNjacOzbik8L3RleHQ+CiAgPC9nPgogIDx0ZXh0IHg9IjU1MCIgeT0iMzA4IiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjYjkxYzFjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5vaG1pb3MgKM6pKTwvdGV4dD4KCiAgPCEtLSBFdGlxdWV0YSBiYWphIGNvcnJpZW50ZSAtLT4KICA8dGV4dCB4PSI3MTUiIHk9IjIyNiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzAzNjlhMSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q2F1ZGFsIHJlZHVjaWRvPC90ZXh0PgogIDx0ZXh0IHg9IjcxNSIgeT0iMjQwIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNDc1NTY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4oY29ycmllbnRlIGJhamEpPC90ZXh0PgoKICA8ZyBmaWx0ZXI9InVybCgjc2hhZG93KSI+CiAgICA8cmVjdCB4PSI2NDAiIHk9IjI2MiIgd2lkdGg9IjE5MCIgaGVpZ2h0PSI1MCIgcng9IjgiIGZpbGw9IiNlMGYyZmUiIHN0cm9rZT0iIzAyODhkMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgIDx0ZXh0IHg9IjczNSIgeT0iMjgxIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDM2OWExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4zLiBCYWphIGNvcnJpZW50ZSAoYW1wZXJpb3MpOjwvdGV4dD4KICAgIDx0ZXh0IHg9IjczNSIgeT0iMjk4IiBmb250LXNpemU9IjExIiBmaWxsPSIjMGM0YTZlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5NZW5vcyBhZ3VhIHBvciB1bmlkYWQgZGUgdGllbXBvLjwvdGV4dD4KICA8L2c+CgogIDwhLS0gTGV5ZW5kYSBpbmZlcmlvciAtLT4KICA8ZyBmaWx0ZXI9InVybCgjc2hhZG93KSI+CiAgICA8cmVjdCB4PSIyMDAiIHk9IjQwNSIgd2lkdGg9IjU0MCIgaGVpZ2h0PSI0NCIgcng9IjgiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgIDx0ZXh0IHg9IjQ3MCIgeT0iNDMyIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMzM0MTU1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4KICAgICAgPHRzcGFuIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMwZjE3MmEiPkxleWVuZGE6PC90c3Bhbj4gYWd1YSA9IGNhcmdhIGVsw6ljdHJpY2EgIOKAoiAgY2F1ZGFsID0gY29ycmllbnRlICDigKIgIHByZXNpw7NuID0gdm9sdGFqZSAg4oCiICB0dWJlcsOtYSA9IGNvbmR1Y3RvcgogICAgPC90ZXh0PgogIDwvZz4KPC9zdmc+" alt="Diagrama de la analogía hidráulica" />
+<figcaption aria-hidden="true">Diagrama de la analogía
+hidráulica</figcaption>
+</figure>
+<p>La relación fundamental entre estas tres magnitudes está dada por la
+<strong>ley de Ohm</strong>:</p>
+<p><span class="math display">$$V = I \times R \quad \Big| \quad I =
+\frac{V}{R} \quad \Big| \quad R = \frac{V}{I}$$</span></p>
+<ul>
+<li><strong><span class="math inline"><em>V</em></span> (tensión o
+voltaje):</strong> se mide en voltios (<span class="math inline">V</span>).</li>
+<li><strong><span class="math inline"><em>I</em></span> (corriente o
+intensidad):</strong> se mide en amperios (<span class="math inline">A</span>) o miliamperios (<span class="math inline">mA</span>).</li>
+<li><strong><span class="math inline"><em>R</em></span>
+(resistencia):</strong> se mide en ohmios (<span class="math inline"><em>Ω</em></span>).</li>
+</ul>
+<p>Además, cuando los electrones chocan al pasar por la resistencia,
+generan calor. Esa energía eléctrica perdida en forma de calor se conoce
+como <strong>disipación de potencia (<span class="math inline"><em>P</em></span>)</strong>:</p>
+<p><span class="math display"><em>P</em> = <em>V</em> × <em>I</em> = <em>I</em><sup>2</sup> × <em>R</em>  (se
+mide en vatios o watts, W)</span></p>
+<hr />
+<h2 id="código-de-colores-cómo-saber-el-valor-de-una-resistencia">2.
+Código de colores: ¿cómo saber el valor de una resistencia?</h2>
+<p>Dado que las resistencias de carbón comerciales son muy pequeñas para
+imprimirles números leíbles a simple vista, se utiliza un sistema de
+<strong>bandas de colores</strong> pintadas sobre su cuerpo para indicar
+su valor en ohmios (<span class="math inline"><em>Ω</em></span>) y su
+tolerancia.</p>
+<h3 id="tabla-universal-del-código-de-colores">Tabla universal del
+código de colores</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left; padding:8px; border:1px solid #cbd5e1;">
+Color
+</th>
+<th style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+1.ª banda (1.er dígito)
+</th>
+<th style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+2.ª banda (2.º dígito)
+</th>
+<th style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+3.ª banda (multiplicador)
+</th>
+<th style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+4.ª banda (tolerancia)
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="background-color:#000000; color:#ffffff; font-weight:bold; padding:8px; border:1px solid #cbd5e1;">
+Negro
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+0
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+0
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+<span class="math inline">×1 (10<sup>0</sup>)</span>
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+-
+</td>
+</tr>
+<tr>
+<td style="background-color:#6f4e37; color:#ffffff; font-weight:bold; padding:8px; border:1px solid #cbd5e1;">
+Marrón
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+1
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+1
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+<span class="math inline">×10 (10<sup>1</sup>)</span>
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+<span class="math inline">±1%</span>
+</td>
+</tr>
+<tr>
+<td style="background-color:#dc2626; color:#ffffff; font-weight:bold; padding:8px; border:1px solid #cbd5e1;">
+Rojo
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+2
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+2
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+<span class="math inline">×100 (10<sup>2</sup>)</span>
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+<span class="math inline">±2%</span>
+</td>
+</tr>
+<tr>
+<td style="background-color:#f97316; color:#ffffff; font-weight:bold; padding:8px; border:1px solid #cbd5e1;">
+Naranja
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+3
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+3
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+<span class="math inline">×1000/1 k (10<sup>3</sup>)</span>
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+-
+</td>
+</tr>
+<tr>
+<td style="background-color:#eab308; color:#0f172a; font-weight:bold; padding:8px; border:1px solid #cbd5e1;">
+Amarillo
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+4
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+4
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+<span class="math inline">×10 000/10 k (10<sup>4</sup>)</span>
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+-
+</td>
+</tr>
+<tr>
+<td style="background-color:#16a34a; color:#ffffff; font-weight:bold; padding:8px; border:1px solid #cbd5e1;">
+Verde
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+5
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+5
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+<span class="math inline">×100 000/100 k (10<sup>5</sup>)</span>
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+<span class="math inline">±0, 5%</span>
+</td>
+</tr>
+<tr>
+<td style="background-color:#2563eb; color:#ffffff; font-weight:bold; padding:8px; border:1px solid #cbd5e1;">
+Azul
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+6
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+6
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+<span class="math inline">×1 000 000/1 M (10<sup>6</sup>)</span>
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+<span class="math inline">±0, 25%</span>
+</td>
+</tr>
+<tr>
+<td style="background-color:#7c3aed; color:#ffffff; font-weight:bold; padding:8px; border:1px solid #cbd5e1;">
+Violeta
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+7
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+7
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+-
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+<span class="math inline">±0, 1%</span>
+</td>
+</tr>
+<tr>
+<td style="background-color:#64748b; color:#ffffff; font-weight:bold; padding:8px; border:1px solid #cbd5e1;">
+Gris
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+8
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+8
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+-
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+-
+</td>
+</tr>
+<tr>
+<td style="background-color:#ffffff; color:#0f172a; font-weight:bold; padding:8px; border:1px solid #cbd5e1;">
+Blanco
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+9
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+9
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+-
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+-
+</td>
+</tr>
+<tr>
+<td style="background-color:#d4af37; color:#0f172a; font-weight:bold; padding:8px; border:1px solid #cbd5e1;">
+Dorado
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+-
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+-
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+<span class="math inline">×0, 1</span>
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+<span class="math inline">±5%</span>
+</td>
+</tr>
+<tr>
+<td style="background-color:#cbd5e1; color:#0f172a; font-weight:bold; padding:8px; border:1px solid #cbd5e1;">
+Plateado
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+-
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+-
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+<span class="math inline">×0, 01</span>
+</td>
+<td style="text-align:center; padding:8px; border:1px solid #cbd5e1;">
+<span class="math inline">±10%</span>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cómo-se-lee-una-resistencia-de-4-bandas">¿Cómo se lee una
+resistencia de 4 bandas?</h3>
+<ol type="1">
+<li>Colocá la resistencia de manera que la banda dorada o plateada quede
+a la derecha.</li>
+<li>Leé la <strong>1.ª y 2.ª banda</strong> de izquierda a derecha:
+forman un número de dos dígitos.</li>
+<li>Multiplicá ese número por el valor indicado en la <strong>3.ª banda
+(multiplicador)</strong>.</li>
+<li>La <strong>4.ª banda</strong> indica qué tan precisa es la
+fabricación <strong>(tolerancia)</strong>.</li>
+</ol>
+<hr />
+<h2 id="cómo-elegir-las-resistencias-según-su-función-en-nodos-embebidos">3.
+¿Cómo elegir las resistencias según su función en nodos embebidos?</h2>
+<p>En el diseño de nodos de control y microcontroladores (como Arduino,
+ESP32, STM32 o Raspberry Pi Pico), no elegimos valores al azar. Los
+colores y valores de las resistencias se eligen según la <strong>tarea
+específica</strong> que desempeñan:</p>
+<h3 id="protección-de-leds-limitadoras-de-corriente">3.1. Protección de
+leds (limitadoras de corriente)</h3>
+<ul>
+<li><strong>Función:</strong> evitar que un pin GPIO del
+microcontrolador o el propio led se quemen por exceso de corriente. Un
+led común requiere unos <span class="math inline">10 mA</span> a <span class="math inline">15 mA</span> (<span class="math inline">0, 010
+A − 0, 015 A</span>) y consume aproximadamente <span class="math inline">2 V</span>.</li>
+<li><strong>Cálculo básico (para pin de <span class="math inline">5
+V</span>):</strong> <span class="math display">$$R =
+\frac{V_{\text{pin}} - V_{\text{LED}}}{I_{\text{LED}}} = \frac{5\text{
+V} - 2\text{ V}}{0,015\text{ A}} = \frac{3\text{ V}}{0,015\text{ A}} =
+200\ \Omega$$</span> <span class="math inline">→</span> <strong>Se elige
+el valor comercial más cercano: <span class="math inline">220 <em>Ω</em></span>.</strong></li>
+<li><strong>Colores de la resistencia de <span class="math inline">220 <em>Ω</em></span> (<span class="math inline">5%</span>):</strong>
+<ul>
+<li><strong>Rojo (<span class="math inline">2</span>) + rojo (<span class="math inline">2</span>) + marrón (<span class="math inline">×10</span>) + dorado (<span class="math inline">±5%</span>)</strong></li>
+<li><em>Código visual:</em> rojo - rojo - marrón - dorado.</li>
+</ul></li>
+<li><strong>Si usamos un microcontrolador de <span class="math inline">3, 3 V</span> (ej. ESP32):</strong> <span class="math display">$$R = \frac{3,3\text{ V} - 2\text{ V}}{0,010\text{
+A}} = 130\ \Omega$$</span> <span class="math inline">→</span> Se usa
+comúnmente <strong><span class="math inline">220 <em>Ω</em></span> o
+<span class="math inline">330 <em>Ω</em></span></strong> (naranja -
+naranja - marrón - dorado).</li>
+</ul>
+<h3 id="fijación-de-estado-lógico-resistencias-pull-up-y-pull-down">3.2.
+Fijación de estado lógico (resistencias <em>pull-up</em> y
+<em>pull-down</em>)</h3>
+<ul>
+<li><strong>Función:</strong> evitar «lecturas flotantes» en los pines
+de entrada digital cuando un pulsador o sensor electromecánico no está
+presionado. Garantizan un «1» lógico (<span class="math inline">3, 3 V/5
+V</span>) o un «0» lógico (<span class="math inline">GND</span>).</li>
+<li><strong>Criterio de elección:</strong> necesitamos limitar la
+corriente para no crear un cortocircuito cuando se presiona el botón,
+pero sin que el valor sea tan alto como para generar retardos de señal.
+El valor estándar universal es <strong><span class="math inline">10
+k<em>Ω</em></span> (<span class="math inline">10 000 <em>Ω</em></span>)</strong>.</li>
+<li><strong>Colores de la resistencia de <span class="math inline">10
+k<em>Ω</em></span> (<span class="math inline">5%</span>):</strong>
+<ul>
+<li><strong>Marrón (<span class="math inline">1</span>) + negro (<span class="math inline">0</span>) + naranja (<span class="math inline">×1000</span>) + dorado (<span class="math inline">±5%</span>)</strong></li>
+<li><em>Código visual:</em> marrón - negro - naranja - dorado.</li>
+</ul></li>
+</ul>
+<h3 id="adaptación-de-tensión-para-sensores-divisor-de-tensión">3.3.
+Adaptación de tensión para sensores (divisor de tensión)</h3>
+<ul>
+<li><strong>Función:</strong> reducir el voltaje de un sensor comercial
+o batería de alta tensión (ej. <span class="math inline">12 V</span>)
+para que pueda medirse de forma segura en la entrada analógica (<span class="math inline">ADC</span>) del microcontrolador (máximo <span class="math inline">3, 3 V</span> o <span class="math inline">5
+V</span>).</li>
+<li><strong>Fórmula:</strong> <span class="math display">$$V_{\text{salida}} = V_{\text{entrada}} \times
+\left[ \frac{R_2}{R_1 + R_2} \right]$$</span></li>
+<li><strong>Ejemplo práctico:</strong> adaptar una batería de <span class="math inline">12 V</span> para un pin analógico de <span class="math inline">3, 3 V</span>.
+<ul>
+<li>Elegimos <span class="math inline"><em>R</em><sub>1</sub> = 30
+k<em>Ω</em></span> y <span class="math inline"><em>R</em><sub>2</sub> = 10 k<em>Ω</em></span>.</li>
+<li><span class="math display">$$V_{\text{salida}} = 12\text{ V} \times
+\left[ \frac{10\text{ k}\Omega}{30\text{ k}\Omega + 10\text{ k}\Omega}
+\right] = 12\text{ V} \times \frac{1}{4} = 3\text{ V} \quad (\text{rango
+seguro de } 0 \text{ a } 3,3\text{ V})$$</span></li>
+</ul></li>
+<li><strong>Colores requeridos:</strong>
+<ul>
+<li>Para <span class="math inline">10 k<em>Ω</em></span>: marrón - negro
+- naranja - dorado.</li>
+<li>Para <span class="math inline">30 k<em>Ω</em></span> (o <span class="math inline">33 k<em>Ω</em></span> comercial): naranja - naranja
+- naranja - dorado.</li>
+</ul></li>
+</ul>
+<hr />
+<h2 id="resumen-de-colores-para-el-taller-técnico">4. Resumen de colores
+para el taller técnico</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Valor</th>
+<th style="text-align: left;">Código de colores (4 bandas)</th>
+<th style="text-align: left;">Uso principal en microcontroladores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><span class="math inline">220 <em>Ω</em></span></strong></td>
+<td style="text-align: left;">Rojo - rojo - marrón - dorado</td>
+<td style="text-align: left;">Protección de ledes en pines de <span class="math inline">5 V</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><span class="math inline">330 <em>Ω</em></span></strong></td>
+<td style="text-align: left;">Naranja - naranja - marrón - dorado</td>
+<td style="text-align: left;">Protección de ledes en pines de <span class="math inline">3, 3 V</span> / optoacopladores</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><span class="math inline">1
+k<em>Ω</em></span></strong></td>
+<td style="text-align: left;">Marrón - negro - rojo - dorado</td>
+<td style="text-align: left;">Excitación de base en transistores BJT
+(ej. 2N2222)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><span class="math inline">10
+k<em>Ω</em></span></strong></td>
+<td style="text-align: left;">Marrón - negro - naranja - dorado</td>
+<td style="text-align: left;">Resistencias <em>pull-up</em> /
+<em>pull-down</em> para pulsadores y sensores digitales</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><span class="math inline">100
+k<em>Ω</em></span></strong></td>
+<td style="text-align: left;">Marrón - negro - amarillo - dorado</td>
+<td style="text-align: left;">Reducción extrema de consumo en nodos a
+batería / filtrados RC</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
