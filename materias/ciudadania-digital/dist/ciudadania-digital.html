@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Prof. Alfio Perino" />
+  <title>Módulo 01 — Ciudadania Digital</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">:root {
+color-scheme: light;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+color: #24292f;
+background: #ffffff;
+line-height: 1.65;
+}
+body {
+box-sizing: border-box;
+max-width: 900px;
+margin: 0 auto;
+padding: 2rem;
+}
+h1,
+h2,
+h3,
+h4 {
+line-height: 1.25;
+margin-top: 1.8em;
+}
+h1 {
+border-bottom: 1px solid #d8dee4;
+padding-bottom: 0.35em;
+}
+a {
+color: #0969da;
+text-decoration: none;
+}
+a:hover {
+text-decoration: underline;
+}
+img {
+max-width: 100%;
+height: auto;
+}
+blockquote {
+margin: 1.25rem 0;
+padding: 0.75rem 1rem;
+border-left: 4px solid #0969da;
+background: #f6f8fa;
+color: #57606a;
+}
+pre,
+code {
+font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+code {
+padding: 0.15em 0.35em;
+border-radius: 4px;
+background: #f6f8fa;
+font-size: 0.9em;
+}
+pre {
+overflow-x: auto;
+padding: 1rem;
+border: 1px solid #d8dee4;
+border-radius: 6px;
+background: #f6f8fa;
+line-height: 1.45;
+}
+pre code {
+padding: 0;
+background: transparent;
+}
+table {
+display: block;
+width: 100%;
+overflow-x: auto;
+border-collapse: collapse;
+}
+th,
+td {
+padding: 0.55rem 0.75rem;
+border: 1px solid #d8dee4;
+text-align: left;
+}
+th {
+background: #f6f8fa;
+}
+tr:nth-child(even) {
+background: #fbfcfd;
+}
+@page {
+size: A4;
+margin: 20mm 18mm 22mm;
+@bottom-right {
+color: #57606a;
+font-size: 9pt;
+content: "Página " counter(page) " de " counter(pages);
+}
+}
+@media print {
+body {
+max-width: none;
+margin: 0;
+padding: 0;
+font-size: 10.5pt;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+pre,
+blockquote,
+table,
+img {
+break-inside: avoid;
+}
+h1,
+h2,
+h3,
+h4 {
+break-after: avoid;
+}
+thead {
+display: table-header-group;
+}
+tr {
+break-inside: avoid;
+}
+pre {
+white-space: pre-wrap;
+overflow-wrap: anywhere;
+}
+#title-block-header,
+.solo-pantalla {
+display: none !important;
+}
+}
+@media screen and (max-width: 600px) {
+body {
+padding: 1rem;
+font-size: 0.98rem;
+}
+h1 {
+font-size: 1.8rem;
+}
+}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Módulo 01 — Ciudadania Digital</h1>
+<p class="subtitle">Ciudadania digital</p>
+<p class="author">Prof. Alfio Perino</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#identidad-digital" id="toc-identidad-digital">Identidad
+digital</a>
+<ul>
+<li><a href="#de-qué-se-compone-tu-identidad-digital" id="toc-de-qué-se-compone-tu-identidad-digital">¿De qué se compone tu
+identidad digital?</a></li>
+<li><a href="#por-qué-es-importante" id="toc-por-qué-es-importante">¿Por
+qué es importante?</a></li>
+</ul></li>
+<li><a href="#huella-digital" id="toc-huella-digital">Huella digital</a>
+<ul>
+<li><a href="#tipos-de-huella-digital" id="toc-tipos-de-huella-digital">Tipos de huella digital</a></li>
+<li><a href="#huella-digital-vs.-identidad-digital" id="toc-huella-digital-vs.-identidad-digital">Huella digital
+vs. Identidad digital</a></li>
+<li><a href="#características-clave-de-tu-huella-en-la-red" id="toc-características-clave-de-tu-huella-en-la-red">Características
+clave de tu huella en la red</a></li>
+</ul></li>
+<li><a href="#privacidad-en-internet" id="toc-privacidad-en-internet">Privacidad en internet</a>
+<ul>
+<li><a href="#los-tres-pilares-de-la-privacidad-digital" id="toc-los-tres-pilares-de-la-privacidad-digital">Los tres pilares de
+la privacidad digital</a>
+<ul>
+<li><a href="#el-mito-del-no-tengo-nada-que-ocultar" id="toc-el-mito-del-no-tengo-nada-que-ocultar">1. El mito del “No tengo
+nada que ocultar”</a></li>
+<li><a href="#no-sos-el-usuario-sos-el-producto" id="toc-no-sos-el-usuario-sos-el-producto">2. No sos el usuario, sos el
+producto</a></li>
+<li><a href="#tu-yo-del-futuro-la-huella-imborrable" id="toc-tu-yo-del-futuro-la-huella-imborrable">3. Tu “Yo” del futuro (La
+huella imborrable)</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#ciberacoso" id="toc-ciberacoso">Ciberacoso</a>
+<ul>
+<li><a href="#características-principales-del-ciberacoso" id="toc-características-principales-del-ciberacoso">Características
+principales del ciberacoso</a></li>
+<li><a href="#formas-más-comunes-de-ciberacoso" id="toc-formas-más-comunes-de-ciberacoso">Formas más comunes de
+ciberacoso</a></li>
+<li><a href="#pasos-clave-ante-una-situación-de-ciberacoso" id="toc-pasos-clave-ante-una-situación-de-ciberacoso">Pasos clave ante
+una situación de ciberacoso</a></li>
+</ul></li>
+<li><a href="#grooming" id="toc-grooming">Grooming</a>
+<ul>
+<li><a href="#cómo-opera-el-grooming-fases-típicas" id="toc-cómo-opera-el-grooming-fases-típicas">Cómo opera el grooming
+(Fases típicas)</a></li>
+<li><a href="#vías-de-contacto-más-frecuentes" id="toc-vías-de-contacto-más-frecuentes">Vías de contacto más
+frecuentes</a></li>
+<li><a href="#cómo-actuar-ante-un-caso-o-sospecha-de-grooming" id="toc-cómo-actuar-ante-un-caso-o-sospecha-de-grooming">Cómo actuar
+ante un caso o sospecha de grooming</a></li>
+</ul></li>
+<li><a href="#sexting" id="toc-sexting">Sexting</a>
+<ul>
+<li><a href="#los-riesgos-reales-por-qué-es-peligroso" id="toc-los-riesgos-reales-por-qué-es-peligroso">Los riesgos reales:
+¿Por qué es peligroso?</a></li>
+<li><a href="#precauciones-y-pautas-de-seguridad" id="toc-precauciones-y-pautas-de-seguridad">Precauciones y pautas de
+seguridad</a>
+<ul>
+<li><a href="#la-regla-del-no-consentimiento" id="toc-la-regla-del-no-consentimiento">La regla del No
+Consentimiento</a></li>
+<li><a href="#si-decidís-hacerlo-reducción-de-riesgos" id="toc-si-decidís-hacerlo-reducción-de-riesgos">Si decidís hacerlo
+(Reducción de riesgos)</a></li>
+<li><a href="#la-responsabilidad-colectiva-romper-la-cadena" id="toc-la-responsabilidad-colectiva-romper-la-cadena">La
+responsabilidad colectiva: Romper la cadena</a></li>
+</ul></li>
+<li><a href="#qué-hacer-si-algo-sale-mal" id="toc-qué-hacer-si-algo-sale-mal">¿Qué hacer si algo sale
+mal?</a></li>
+</ul></li>
+<li><a href="#propiedad-intelectual" id="toc-propiedad-intelectual">Propiedad intelectual</a>
+<ul>
+<li><a href="#desmontar-el-mito-de-si-está-en-internet-es-de-todos" id="toc-desmontar-el-mito-de-si-está-en-internet-es-de-todos">Desmontar
+el mito de “Si está en internet, es de todos”</a></li>
+<li><a href="#las-reglas-del-juego-no-todo-es-copy-paste" id="toc-las-reglas-del-juego-no-todo-es-copy-paste">Las “Reglas del
+Juego”: No todo es Copy / Paste</a></li>
+<li><a href="#la-diferencia-entre-inspirarseremixear-y-robar" id="toc-la-diferencia-entre-inspirarseremixear-y-robar">La diferencia
+entre “Inspirarse/Remixear” y “Robar”</a></li>
+<li><a href="#reglas-sencillas-para-aplicar-en-el-día-a-día" id="toc-reglas-sencillas-para-aplicar-en-el-día-a-día">Reglas sencillas
+para aplicar en el día a día</a></li>
+</ul></li>
+<li><a href="#licencias" id="toc-licencias">Licencias</a></li>
+<li><a href="#fake-news" id="toc-fake-news">Fake News</a>
+<ul>
+<li><a href="#riesgos-por-qué-son-peligrosas" id="toc-riesgos-por-qué-son-peligrosas">Riesgos: ¿Por qué son
+peligrosas?</a></li>
+<li><a href="#prevenciones-el-kit-de-detección" id="toc-prevenciones-el-kit-de-detección">Prevenciones: El “Kit de
+Detección”</a>
+<ul>
+<li><a href="#la-prueba-del-freno-emocional" id="toc-la-prueba-del-freno-emocional">La prueba del freno
+emocional</a></li>
+<li><a href="#preguntas-clave-de-verificación" id="toc-preguntas-clave-de-verificación">Preguntas clave de
+verificación</a></li>
+</ul></li>
+<li><a href="#la-analogía-del-virus-informativo" id="toc-la-analogía-del-virus-informativo">La analogía del “Virus
+Informativo”</a></li>
+</ul></li>
+</ul>
+</nav>
+<div class="solo-pantalla">
+<p><a href="../../../index.html">← Volver a la portada</a></p>
+</div>
+<h1 id="identidad-digital">Identidad digital</h1>
+<p>La <strong>identidad digital</strong> (o identidad 2.0) es el
+conjunto de información sobre una persona, organización o dispositivo
+que existe en internet. Así como en el mundo físico tu identidad se
+define por tu documento nacional de identidad, tus rasgos y tus
+acciones, en el mundo virtual se construye a partir de todo el rastro de
+datos que generas al usar la red.</p>
+<h2 id="de-qué-se-compone-tu-identidad-digital">¿De qué se compone tu
+identidad digital?</h2>
+<p>Tu perfil en línea no se basa únicamente en lo que decides publicar;
+se divide principalmente en tres tipos de datos:</p>
+<ul>
+<li><strong>Datos que aportas (Activos):</strong> Es la información que
+compartes de forma consciente. Incluye tus perfiles en redes sociales
+(nombre, foto, edad), correos electrónicos, comentarios en foros,
+publicaciones, y formularios que llenas.</li>
+<li><strong>Datos de comportamiento (Pasivos):</strong> Es el rastro que
+dejas sin darte cuenta. Abarca tu historial de navegación, las compras
+que realizas, tu ubicación por GPS, el tiempo que pasas en una página
+web, las interacciones con anuncios y tu dirección IP.</li>
+<li><strong>Datos derivados o calculados:</strong> Es la información que
+empresas y algoritmos deducen sobre ti basándose en los dos puntos
+anteriores. Por ejemplo, tu perfil de consumidor (qué te gusta comprar),
+tu riesgo crediticio o tus preferencias políticas.</li>
+</ul>
+<h2 id="por-qué-es-importante">¿Por qué es importante?</h2>
+<p>La gestión de la identidad digital tiene un impacto real y directo en
+tu vida diaria por tres razones fundamentales:</p>
+<ol type="1">
+<li><strong>Reputación online:</strong> Lo que internet dice de ti. Las
+empresas suelen revisar la huella digital de los candidatos antes de
+contratarlos. Una mala gestión puede afectar oportunidades laborales o
+personales.</li>
+<li><strong>Privacidad y seguridad:</strong> Si demasiada información
+sensible (como números de cuenta, direcciones o contraseñas filtradas)
+forma parte de tu identidad pública, quedas expuesto a fraudes,
+suplantación de identidad (phishing) o ciberacoso.</li>
+<li><strong>Autenticación y acceso:</strong> Tu identidad digital es la
+“llave” que usas para acceder a servicios vitales, desde tu banca
+electrónica hasta trámites gubernamentales. Se verifica a través de
+contraseñas, códigos SMS o biometría (huella dactilar, reconocimiento
+facial).</li>
+</ol>
+<hr />
+<h1 id="huella-digital">Huella digital</h1>
+<p>La <strong>huella digital</strong> (o <em>rastro digital</em>) es la
+marca de datos que dejas registrada en internet cada vez que utilizas un
+dispositivo conectado. Incluye desde las búsquedas que realizas y las
+fotos que publicas, hasta la dirección IP desde la que te conectas y las
+páginas que visitas.</p>
+<p><em>(Nota: Aunque la expresión se usa a veces para referirse a la
+huella dactilar biométrica, en el contexto de internet se refiere
+exclusivamente al registro de tus actividades en la red).</em></p>
+<h2 id="tipos-de-huella-digital">Tipos de huella digital</h2>
+<p>Esta marca de datos se divide principalmente en dos categorías:</p>
+<ul>
+<li><strong>Huella digital activa:</strong> Es la información que
+compartes de forma <strong>consciente y voluntaria</strong>. Incluye:
+<ul>
+<li>Publicaciones, fotos y comentarios en redes sociales.</li>
+<li>Formularios de registro o suscripciones llenadas.</li>
+<li>Correos electrónicos enviados.</li>
+<li>Revisiones o reseñas de productos que dejas en sitios web.</li>
+</ul></li>
+<li><strong>Huella digital pasiva:</strong> Es la información que se
+recopila sobre ti <strong>sin que intervengas activamente</strong> o
+incluso sin que te des cuenta. Incluye:
+<ul>
+<li>Tu dirección IP y ubicación geográfica.</li>
+<li>El historial de navegación y las búsquedas realizadas.</li>
+<li>Las <em>cookies</em> de rastreo que registran tu comportamiento en
+la web.</li>
+<li>La configuración de tu dispositivo y navegador (<em>browser
+fingerprinting</em>).</li>
+<li>El tiempo que permaneces en una página y dónde haces clic.</li>
+</ul></li>
+</ul>
+<h2 id="huella-digital-vs.-identidad-digital">Huella digital
+vs. Identidad digital</h2>
+<p>Aunque están estrechamente vinculadas, existe una diferencia
+clave:</p>
+<ul>
+<li>La <strong>huella digital</strong> es la <em>acción o el rastro</em>
+(las huellas que dejas marcadas al caminar).</li>
+<li>La <strong>identidad digital</strong> es el <em>resultado o
+perfil</em> (la imagen completa que otros o los algoritmos se forman de
+ti al juntar todas esas huellas).</li>
+</ul>
+<h2 id="características-clave-de-tu-huella-en-la-red">Características
+clave de tu huella en la red</h2>
+<ol type="1">
+<li><strong>Es difícil de borrar:</strong> La información guardada en
+servidores, cachés o archivadores web puede persistir durante años,
+incluso si eliminas la publicación original.</li>
+<li><strong>Es comercializable:</strong> Los recopiladores de datos
+(<em>data brokers</em>) y plataformas publicitarias analizan tu huella
+para construir perfiles de comportamiento y vender publicidad
+hiperdirigida.</li>
+<li><strong>Define tu reputación:</strong> Empleadores, bancos,
+instituciones y otras personas pueden buscar tu rastro en línea para
+evaluar quién eres antes de tomar decisiones que te involucren.</li>
+</ol>
+<blockquote>
+<p>Un <strong>algoritmo</strong> es un conjunto finito, ordenado y no
+ambiguo de instrucciones o pasos lógicos diseñados para resolver un
+problema, realizar un cálculo o ejecutar una tarea específica.</p>
+</blockquote>
+<hr />
+<h1 id="privacidad-en-internet">Privacidad en internet</h1>
+<p>La <strong>privacidad en internet</strong> es el derecho y la
+capacidad que tiene un usuario para decidir qué datos personales
+comparte en línea, quién puede acceder a ellos, de qué manera se
+procesan y con qué finalidad se utilizan.</p>
+<h2 id="los-tres-pilares-de-la-privacidad-digital">Los tres pilares de
+la privacidad digital</h2>
+<ol type="1">
+<li><strong>Control sobre los datos:</strong> Saber exactamente qué
+información recopila un servicio (ubicación, contactos, historial de
+navegación) y tener la opción de permitirlo o denegarlo.</li>
+<li><strong>Consentimiento informado:</strong> La obligación de las
+plataformas de explicar de forma transparente qué harán con tus datos
+antes de que los entregues.</li>
+<li><strong>Derecho al olvido y portabilidad:</strong> La facultad de
+solicitar que una empresa elimine completamente tu historial e
+información personal de sus servidores cuando decidas dejar de usar su
+servicio.</li>
+</ol>
+<h3 id="el-mito-del-no-tengo-nada-que-ocultar">1. El mito del “No tengo
+nada que ocultar”</h3>
+<p>Nadie se cambia de ropa con la ventana abierta ni deja la puerta de
+su habitación de par en par cuando invita a desconocidos. Tampoco le
+prestas el teléfono desbloqueado a cualquiera en la calle. No es porque
+estés haciendo algo ilegal; es porque tu espacio personal te
+pertenece.<br />
+Tener privacidad no significa ser culpable; significa tener el poder de
+decidir quién entra a tu vida y quién no.</p>
+<h3 id="no-sos-el-usuario-sos-el-producto">2. No sos el usuario, sos el
+producto</h3>
+<p>Las plataformas no son gratis. Se pagan con datos de
+comportamiento.<br />
+Las apps registran a qué hora te dormís, qué videos miras cuando estás
+triste, qué ropa te genera inseguridad y cuánto tiempo te detienes a
+mirar una foto. Con eso, los algoritmos te muestran contenido diseñado
+específicamente para engancharte, alterar tu estado de ánimo o venderte
+cosas.<br />
+Proteger tu privacidad hoy es un favor que le hacés a tu versión del
+futuro.</p>
+<h3 id="tu-yo-del-futuro-la-huella-imborrable">3. Tu “Yo” del futuro (La
+huella imborrable)</h3>
+<p>La privacidad también involucra a los amigos. Subir una foto donde
+otra persona sale mal, compartir una ubicación en tiempo real o reenviar
+capturas de chats privados viola la privacidad del otro.</p>
+<h4 id="preguntas-para-reflexionar">Preguntas para reflexionar:</h4>
+<ol type="1">
+<li><em>Si les ofreciera $100 dólares por darle el historial completo de
+búsquedas de su celular a toda la clase, ¿quién acepta?</em></li>
+<li><em>¿Alguna vez hablaron de un producto o tema y a los 5 minutos les
+apareció un anuncio sobre eso? ¿Qué les hace sentir?</em></li>
+<li><em>Si un amigo sube una foto vergonzosa de ustedes sin preguntar,
+¿tienen derecho a pedirle que la borre o ‘es solo un chiste’?</em></li>
+</ol>
+<hr />
+<h1 id="ciberacoso">Ciberacoso</h1>
+<p>El <strong>ciberacoso</strong> (o <em>cyberbullying</em>) es el
+acoso, intimidación, humillación o amenaza constante ejercido contra una
+persona a través de tecnologías digitales, como redes sociales,
+aplicaciones de mensajería, plataformas de videojuegos o correo
+electrónico.</p>
+<p>A diferencia del acoso tradicional en el mundo físico, el ciberacoso
+tiene características particulares que amplifican su impacto:</p>
+<h2 id="características-principales-del-ciberacoso">Características
+principales del ciberacoso</h2>
+<ul>
+<li><strong>Es continuo (24/7):</strong> No se limita a un horario o
+espacio específico (como la escuela o el trabajo). La persona acosada
+recibe agresiones directamente en su dispositivo, incluso dentro de su
+propia casa o dormitorio.</li>
+<li><strong>Alcance masivo y viralidad:</strong> Un rumor, meme
+ofensivo, foto o video se puede difundir a cientos o miles de personas
+en cuestión de segundos.</li>
+<li><strong>Anonimato o impunidad percibida:</strong> El agresor suele
+escudarse en perfiles falsos, cuentas anónimas o la distancia que otorga
+la pantalla, lo que suele desinhibir la violencia de los ataques.</li>
+<li><strong>Permanencia:</strong> El contenido publicado en internet es
+difícil de borrar por completo, lo que genera angustia constante por la
+reaparición del material.</li>
+</ul>
+<h2 id="formas-más-comunes-de-ciberacoso">Formas más comunes de
+ciberacoso</h2>
+<ol type="1">
+<li><strong>Hostigamiento directo:</strong> Envío sistemático de
+mensajes de odio, insultos, amenazas o comentarios despectivos en chats
+o publicaciones.</li>
+<li><strong>Exclusión digital:</strong> Dejar fuera intencionalmente a
+una persona de grupos de WhatsApp, servidores de Discord o partidas de
+juegos para aislarla socialmente.</li>
+<li><strong>Suplantación de identidad:</strong> Crear un perfil falso
+con el nombre y fotos de la víctima, o hackear su cuenta real para
+publicar contenido vergonzoso, ofensivo o íntimo a su nombre.</li>
+<li><strong>Doxxing o difusión no consentida:</strong> Revelar
+información privada de una persona (dirección, teléfono, secretos, fotos
+o chats privados) sin su consentimiento para exponerla al escarnio
+público.</li>
+<li><strong>Denigración y memes burlones:</strong> Crear páginas,
+encuestas, memes o hashtags diseñados exclusivamente para ridiculizar o
+difamar a alguien.</li>
+</ol>
+<h2 id="pasos-clave-ante-una-situación-de-ciberacoso">Pasos clave ante
+una situación de ciberacoso</h2>
+<ul>
+<li><strong>No responder ni reaccionar públicamente:</strong> Los
+agresores buscan una reacción emocional; alimentarse de la respuesta
+suele escalar el acoso.</li>
+<li><strong>Guardar evidencia:</strong> Tomar capturas de pantalla de
+los mensajes, comentarios, perfiles, fechas y horas de las agresiones
+antes de que sean borrados.</li>
+<li><strong>Bloquear y reportar:</strong> Utilizar las herramientas de
+reporte y bloqueo de la plataforma (Instagram, TikTok, WhatsApp, etc.)
+para frenar el contacto y solicitar la eliminación del contenido.</li>
+<li><strong>Pedir ayuda</strong></li>
+</ul>
+<hr />
+<h1 id="grooming">Grooming</h1>
+<p>El <strong>grooming</strong> (o ciberacoso sexual a menores) es el
+conjunto de acciones realizadas por un adulto para contactar a un niño,
+niña o adolescente a través de internet, con el fin de ganarse su
+confianza, manipularlo emocionalmente y lograr concesiones de índole
+sexual (como la obtención de imágenes/videos íntimos o un encuentro
+físico).</p>
+<p>Es un delito grave que aprovecha el anonimato y la empatía simulada
+en el entorno digital.</p>
+<h2 id="cómo-opera-el-grooming-fases-típicas">Cómo opera el grooming
+(Fases típicas)</h2>
+<p>El proceso suele ser progresivo y calculador, dividiéndose
+generalmente en cuatro etapas:</p>
+<ol type="1">
+<li><strong>Selección y primer contacto:</strong> El adulto identifica a
+la víctima en plataformas donde los menores pasan tiempo (juegos en
+línea, TikTok, Instagram, Discord, Roblox). Suele crear perfiles falsos
+simulando ser un par (otro adolescente) o alguien
+fascinante/comprensivo.</li>
+<li><strong>Construcción de confianza e intimidad:</strong> El agresor
+muestra un interés excesivo por la vida del menor, sus problemas, gustos
+o inseguridades. Le hace cumplidos, regala ítems en juegos o dinero
+virtual, y busca convertirse en su “confidente”.</li>
+<li><strong>Aislamiento:</strong> Gradualmente convence al menor de que
+sus padres, amigos o profesores “no lo entienden” y le pide que mantenga
+la relación en secreto o pase a canales de mensajería más privados
+(WhatsApp, Telegram, chats privados).</li>
+<li><strong>Coacción y chantaje (Sextorsión):</strong> Una vez
+establecido el vínculo, solicita material íntimo o propone encuentros.
+Si la víctima intenta negarse o cortar el contacto, el agresor recurre a
+la amenaza y al chantaje emocional (amenazando con publicar las fotos,
+contárselo a la familia o hacer daño a sus seres queridos).</li>
+</ol>
+<h2 id="vías-de-contacto-más-frecuentes">Vías de contacto más
+frecuentes</h2>
+<ul>
+<li><strong>Videojuegos multijugador:</strong> Servidores o chats
+integrados donde se regalan pieles (<em>skins</em>), monedas del juego o
+pases de batalla a cambio de “amistad” o datos personales.</li>
+<li><strong>Redes sociales y mensajería:</strong> Mensajes directos en
+perfiles públicos o grupales.</li>
+<li><strong>Aplicaciones de streaming o salas de voz:</strong> Espacios
+de interacción en vivo donde la modulación o supervisión de adultos es
+baja.</li>
+</ul>
+<h2 id="cómo-actuar-ante-un-caso-o-sospecha-de-grooming">Cómo actuar
+ante un caso o sospecha de grooming</h2>
+<ul>
+<li><strong>No borrar nada:</strong> Guardar todas las capturas de
+pantalla, chats, nombres de usuario, enlaces a perfiles, correos y
+números de teléfono. La evidencia digital es fundamental para la
+investigación.</li>
+<li><strong>No confrontar ni alertar al agresor:</strong> Si se le
+confronta, borrará las cuentas, los mensajes y las pruebas, dificultando
+su rastreo por parte de la policía.</li>
+<li><strong>Cortar el chantaje y contener emocionalmente:</strong>
+Explicarle al menor que es la víctima y no el culpable, y que no debe
+ceder a más exigencias del chantajista.</li>
+<li><strong>Realizar la denuncia formal</strong></li>
+</ul>
+<hr />
+<h1 id="sexting">Sexting</h1>
+<p>El <em>sexting</em> (palabra que combina <em>sex</em> +
+<em>texting</em>) es el envío de mensajes, fotos o videos de contenido
+íntimo o erótico a través de celulares, redes sociales o aplicaciones de
+mensajería.</p>
+<p>Es una práctica común en la era digital, pero a diferencia de una
+conversación privada en el mundo físico, <strong>deja un registro
+digital permanente que puede escapar de tu control en un
+segundo</strong>.</p>
+<h2 id="los-riesgos-reales-por-qué-es-peligroso">Los riesgos reales:
+¿Por qué es peligroso?</h2>
+<p>La mayoría de los adolescentes no envía una foto pensando que se va a
+filtrar; confían en la persona que la recibe. El problema es que
+<strong>el peligro rara vez está en la intención inicial, sino en lo que
+pasa después</strong>.</p>
+<ul>
+<li><strong>La pérdida total del control:</strong> En el milisegundo en
+que enviás un archivo a otro dispositivo, <strong>perdés la propiedad
+sobre esa imagen</strong>. Ya no podés decidir quién la ve, quién la
+guarda o a dónde va.</li>
+<li><strong>El mito de las “vistas únicas” o fotos temporales:</strong>
+Herramientas como los mensajes temporales de WhatsApp, Snapchat o las
+fotos de visualización única de Instagram se pueden eludir fácilmente
+grabando la pantalla con otro celular o usando aplicaciones
+externas.</li>
+<li><strong>Difusión no consentida:</strong> Un enojo, una pelea, el fin
+de una relación, el robo del celular de la otra persona o una simple
+“broma” entre amigos puede hacer que una foto privada termine en un
+grupo masivo de WhatsApp o en redes sociales.</li>
+<li><strong>Sextorsión y chantaje:</strong> Ocurre cuando alguien (sea
+una pareja, un conocido o un perfil falso) utiliza una foto íntima para
+amenazar a la persona con publicarla si no envía más fotos, dinero o
+realiza otras acciones.</li>
+<li><strong>Consecuencias legales graves:</strong>
+<ul>
+<li>Difundir o reenviar fotos íntimas de alguien sin su consentimiento
+es un <strong>delito</strong> (violación a la intimidad).</li>
+<li>Si la foto es de un menor de edad (incluso si el que la envía
+también es menor de edad), la ley en muchos países lo tipifica bajo
+marcos penales muy estrictos relacionados con la distribución de
+material de abuso infantil.</li>
+</ul></li>
+</ul>
+<h2 id="precauciones-y-pautas-de-seguridad">Precauciones y pautas de
+seguridad</h2>
+<p>Si se aborda el tema en una clase o taller, es clave brindar
+herramientas concretas de reducción de daños y prevención:</p>
+<h3 id="la-regla-del-no-consentimiento">La regla del No
+Consentimiento</h3>
+<ul>
+<li><strong>Tu cuerpo, tu decisión:</strong> Nadie tiene derecho a
+presionarte para que envíes una foto (“si me querés, mandame una foto”,
+“todos lo hacen”). Si no te sentís 100% cómodo/a haciendo algo, un “no”
+es definitivo.</li>
+<li><strong>El consentimiento es revocable:</strong> Haber enviado una
+foto en el pasado no te obliga a mandar otra hoy.</li>
+</ul>
+<h3 id="si-decidís-hacerlo-reducción-de-riesgos">Si decidís hacerlo
+(Reducción de riesgos)</h3>
+<ul>
+<li><strong>Anonimizar la imagen al 100%:</strong> Nunca debe verse el
+rostro, ni marcas características que permitan identificar a la persona
+(tatuajes, lunares, cicatrices, piercings, ropa conocida, el fondo de la
+habitación o uniformes).</li>
+<li><strong>Quitar la geolocalización:</strong> Desactivar los datos de
+ubicación (<em>metadatos/EXIF</em>) de la cámara del celular para que la
+foto no lleve guardada la dirección exacta donde fue tomada.</li>
+<li><strong>Usar plataformas con cifrado:</strong> Preferir canales de
+mensajería seguros y nunca subir contenido íntimo a la nube pública sin
+protección.</li>
+</ul>
+<h3 id="la-responsabilidad-colectiva-romper-la-cadena">La
+responsabilidad colectiva: Romper la cadena</h3>
+<ul>
+<li><strong>Si te llega una foto íntima de otra persona, la cadena se
+corta con vos.</strong> Reenviar, guardar, comentar o hacer memes de
+material íntimo ajeno te convierte en cómplice de violencia digital.
+Borrar la foto y no difundirla es cuidar al otro.</li>
+</ul>
+<h2 id="qué-hacer-si-algo-sale-mal">¿Qué hacer si algo sale mal?</h2>
+<p>Es crucial dejar un mensaje de contención claro para cualquier
+persona que ya esté pasando por una situación de filtración o
+chantaje:</p>
+<ol type="1">
+<li><strong>No sos el culpable:</strong> La culpa y el delito
+<strong>SIEMPRE</strong> son de quien difunde, comparte o chantajea, no
+de quien se tomó la foto en su privacidad.</li>
+<li><strong>No cedas al chantaje:</strong> Si alguien te exige algo a
+cambio de no publicar una foto, ceder nunca detiene al chantajista; solo
+aumenta sus exigencias.</li>
+<li><strong>Guarda las pruebas:</strong> Tomá capturas de pantalla de
+los chats, números de teléfono, usuarios, fechas y enlaces antes de
+bloquear al agresor.</li>
+<li><strong>Pedí ayuda a un adulto o a las autoridades:</strong> Hablá
+con alguien de confianza o recurre a la fiscalía/división de
+ciberdelitos local. La difusión no consentida de imágenes íntimas se
+puede remover de las plataformas y es un hecho denunciable.</li>
+</ol>
+<hr />
+<h1 id="propiedad-intelectual">Propiedad intelectual</h1>
+<blockquote>
+<p><em>“Imaginá que pasás dos semanas enteras diseñando un mod increíble
+para un juego, componiendo una pista de música o editando un video
+genial para TikTok. De repente, alguien lo descarga, le borra tu firma,
+lo sube a su canal, junta millones de reproducciones y hasta gana dinero
+con eso diciendo que lo hizo él. ¿Cómo te sentirías?”</em></p>
+</blockquote>
+<p>La <strong>Propiedad Intelectual (PI) en el ámbito digital</strong>
+es el conjunto de derechos que protegen todo lo que una persona crea
+usando la mente y que existe en formato digital: código de software,
+canciones, ilustraciones digitales, videos, guiones, diseños, artículos,
+fotos o hasta el mapa de un videojuego.</p>
+<p><strong>¿Para qué sirve?</strong> Sirve para <strong>proteger el
+esfuerzo y la creatividad del autor</strong>, asegurando que sea
+reconocido por su trabajo y que pueda decidir cómo, quién y bajo qué
+condiciones se puede usar, compartir o comercializar su creación.</p>
+<p>A partir de ahí se entiende la base: <strong>La propiedad intelectual
+no busca prohibir la diversión, sino evitar que se adueñen del trabajo
+ajeno.</strong></p>
+<h2 id="desmontar-el-mito-de-si-está-en-internet-es-de-todos">Desmontar
+el mito de “Si está en internet, es de todos”</h2>
+<p>A los adolescentes suele costarles asociar el valor a algo
+intangible. Un libro físico se siente como una propiedad, pero una foto
+en PNG o un archivo de audio parecen “gratis” e “infinitos”.</p>
+<ul>
+<li><strong>Lo digital es fácil de copiar, pero no gratis de
+crear:</strong> Explicarles que detrás de una app, un filtro de
+Instagram o una canción hay horas de trabajo, estudio, electricidad y
+herramientas que alguien pagó o investigó.</li>
+<li><strong>Copiar no es lo mismo que crear:</strong> Descargar un
+archivo y reusarlo es un clic; crearlo desde cero requiere talento y
+tiempo.</li>
+</ul>
+<h2 id="las-reglas-del-juego-no-todo-es-copy-paste">Las “Reglas del
+Juego”: No todo es Copy / Paste</h2>
+<p>Es clave enseñarles que la propiedad intelectual no es solo
+“Copyright cerrado” (prohibido tocar), sino un abanico de permisos:</p>
+<ol type="1">
+<li><strong>Copyright (Todos los derechos reservados):</strong> El autor
+dice: <em>“Esto es mío y nadie puede usarlo sin mi permiso explícito o
+sin pagarme”</em>.</li>
+<li><strong>Creative Commons (Algunos derechos reservados):</strong> El
+autor dice: <em>“Podés usar mi foto/música gratis para tu video, siempre
+y cuando me menciones (crédito) y no vendas el resultado”</em>.</li>
+<li><strong>Open Source / Código Abierto:</strong> El autor (por
+ejemplo, un programador) dice: <em>“Te regalo el código para que lo
+estudies, lo mejores y crees tu propia versión, pero respetá las reglas
+de la licencia original”</em>.</li>
+</ol>
+<h2 id="la-diferencia-entre-inspirarseremixear-y-robar">La diferencia
+entre “Inspirarse/Remixear” y “Robar”</h2>
+<p>La cultura digital de los jóvenes se basa en el remix (memes,
+<em>trends</em>, <em>samples</em> musicales, <em>forks</em> de código).
+No hay que castigar la re-creación, sino enseñar la diferencia:</p>
+<ul>
+<li><strong>Inspirarse / Remixear:</strong> Tomas una idea o un material
+permitido, le agregas tu propio valor, tu creatividad, transformas el
+contenido y <strong>das crédito a la fuente original</strong>.</li>
+<li><strong>Plagio / Robo digital:</strong> Tomas el trabajo de otro, no
+agregas nada nuevo, lo haces pasar por tuyo o no mencionas de dónde
+salió.</li>
+</ul>
+<h2 id="reglas-sencillas-para-aplicar-en-el-día-a-día">Reglas sencillas
+para aplicar en el día a día</h2>
+<p>Para cerrar la explicación, se les pueden dar 3 principios
+prácticos:</p>
+<ol type="1">
+<li><strong>Da siempre el crédito (Atribución):</strong> Si usas la
+ilustración de alguien para la portada de tu proyecto o un tema musical
+en tu video, poné el nombre del autor y el enlace original.</li>
+<li><strong>Buscá recursos libres:</strong> Si necesitas imágenes,
+música o código para un proyecto escolar o personal, enseñales a buscar
+con filtros de <em>Creative Commons</em>, bancos de imágenes libres
+(Unsplash, Pixabay) o bibliotecas de audio sin copyright.</li>
+<li><strong>Valorá tu propio trabajo:</strong> Recordales que sus
+creaciones digitales (sus dibujos, su código, sus proyectos) también
+están protegidas. Ellos también son ciudadanos y creadores
+digitales.</li>
+</ol>
+<hr />
+<h1 id="licencias">Licencias</h1>
+<p>Las <strong>licencias</strong> son el puente práctico que conecta la
+propiedad intelectual con la vida real: si la propiedad intelectual
+determina a quién le pertenece una creación, la licencia es el “manual
+de instrucciones” o el permiso que establece qué pueden y qué no pueden
+hacer los demás con ella.</p>
+<hr />
+<h1 id="fake-news">Fake News</h1>
+<p>Las <strong>Fake News</strong> (o desinformación) son contenidos
+deliberadamente falsos, sacados de contexto o engañosos que se presentan
+como información real con un objetivo claro: <strong>manipular la
+opinión pública, generar indignación, estafar o ganar dinero mediante la
+atención (<em>clickbait</em>)</strong>.</p>
+<p>La desinformación no es un “error de un periodista”, sino un
+<strong>negocio y una herramienta de manipulación</strong> diseñada para
+usar sus emociones en su contra.</p>
+<h2 id="riesgos-por-qué-son-peligrosas">Riesgos: ¿Por qué son
+peligrosas?</h2>
+<p>A simple vista parecen solo “un chisme más” o una broma de internet,
+pero la difusión de noticias falsas genera consecuencias graves a nivel
+personal y social:</p>
+<ul>
+<li><strong>Manipulación de emociones e ideas:</strong> Las noticias
+falsas rara vez buscan apelar a la lógica; apelan al miedo, la bronca o
+el entusiasmo. Si te hacen enojar, compartes más rápido, y si compartes
+sin pensar, estás dejando que otros decidan por ti qué pensar.</li>
+<li><strong>Riesgos reales para la salud y la seguridad:</strong> Desde
+falsos remedios y retos virales peligrosos hasta alertas inventadas
+sobre desastres, robos o secuestros que generan pánico colectivo
+injustificado.</li>
+<li><strong>Daño a la reputación y acoso digital:</strong> Un rumor
+falso sobre un compañero, un profesor o una figura pública puede
+arruinar la vida de alguien en horas. Una vez que se viraliza la
+mentira, la aclaración posterior nunca llega a la misma cantidad de
+gente.</li>
+<li><strong>Ciberdelitos y estafas (Phishing):</strong> Muchas noticias
+sensacionalistas (<em>“Murió tal celebridad”</em> o <em>“Regalan 10.000
+pases para un juego”</em>) contienen enlaces diseñados para robar
+contraseñas, instalar software malicioso o capturar datos
+personales.</li>
+<li><strong>Destrucción de la confianza:</strong> Cuando todo parece
+mentira o sospechoso, las personas dejan de creer en la ciencia, las
+instituciones, la medicina y el periodismo, quedando más vulnerables a
+la manipulación.</li>
+</ul>
+<h2 id="prevenciones-el-kit-de-detección">Prevenciones: El “Kit de
+Detección”</h2>
+<p>En lugar de pedirles que no lean noticias, la clave es darles
+herramientas de <strong>alfabetización mediática</strong> para que no
+sean “usados” por quienes crean la desinformación:</p>
+<h3 id="la-prueba-del-freno-emocional">La prueba del freno
+emocional</h3>
+<p><em>Si una publicación te produce una reacción visceral inmediata
+(mucha bronca, miedo intenso o euforia), <strong>hacé una pausa de 10
+segundos</strong>. Las Fake News se diseñan para saltarse la parte
+lógica del cerebro.</em></p>
+<h3 id="preguntas-clave-de-verificación">Preguntas clave de
+verificación</h3>
+<ol type="1">
+<li><strong>¿Quién lo dice?</strong> Revisar el emisor. ¿Es un medio
+reconocido, un especialista, o es un texto en un grupo de WhatsApp que
+empieza con <em>“Reenvíen urgente”</em> o un usuario de TikTok sin
+credenciales?</li>
+<li><strong>¿Qué dice el titular vs. la nota?</strong> El
+<em>clickbait</em> utiliza titulares explosivos que luego el contenido
+del texto no respalda o matiza.</li>
+<li><strong>¿Cuál es la fecha real?</strong> Es muy común resucitar
+videos, fotos o noticias de hace 5 o 10 años y presentarlos como si
+estuvieran pasando hoy para generar confusión.</li>
+<li><strong>¿Aparece en otros lados?</strong> Si una noticia es
+realmente impactante o de alcance masivo, los medios de comunicación y
+las agencias de verificación (fact-checkers) ya la habrán cubierto. Si
+solo existe en un tuit o en una cadena, hay alta probabilidad de que sea
+falsa.</li>
+</ol>
+<h2 id="la-analogía-del-virus-informativo">La analogía del “Virus
+Informativo”</h2>
+<p>Una forma eficaz de transmitir la responsabilidad individual es
+comparar la información falsa con un virus:</p>
+<ul>
+<li>Compartir una noticia falsa sin verificar es el equivalente a
+estornudar sin cubrirte la boca en un espacio cerrado: <strong>infectas
+el entorno de los demás</strong>.</li>
+<li><strong>Cortar la cadena:</strong> Si no estás 100% seguro de que
+algo es real, <strong>no lo compartas</strong>. La responsabilidad
+digital consiste en ser el freno donde la desinformación deja de
+propagarse.</li>
+</ul>
+</body>
+</html>

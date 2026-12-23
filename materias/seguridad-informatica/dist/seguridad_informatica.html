@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>seguridad_informatica</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">:root {
+color-scheme: light;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+color: #24292f;
+background: #ffffff;
+line-height: 1.65;
+}
+body {
+box-sizing: border-box;
+max-width: 900px;
+margin: 0 auto;
+padding: 2rem;
+}
+h1,
+h2,
+h3,
+h4 {
+line-height: 1.25;
+margin-top: 1.8em;
+}
+h1 {
+border-bottom: 1px solid #d8dee4;
+padding-bottom: 0.35em;
+}
+a {
+color: #0969da;
+text-decoration: none;
+}
+a:hover {
+text-decoration: underline;
+}
+img {
+max-width: 100%;
+height: auto;
+}
+blockquote {
+margin: 1.25rem 0;
+padding: 0.75rem 1rem;
+border-left: 4px solid #0969da;
+background: #f6f8fa;
+color: #57606a;
+}
+pre,
+code {
+font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+code {
+padding: 0.15em 0.35em;
+border-radius: 4px;
+background: #f6f8fa;
+font-size: 0.9em;
+}
+pre {
+overflow-x: auto;
+padding: 1rem;
+border: 1px solid #d8dee4;
+border-radius: 6px;
+background: #f6f8fa;
+line-height: 1.45;
+}
+pre code {
+padding: 0;
+background: transparent;
+}
+table {
+display: block;
+width: 100%;
+overflow-x: auto;
+border-collapse: collapse;
+}
+th,
+td {
+padding: 0.55rem 0.75rem;
+border: 1px solid #d8dee4;
+text-align: left;
+}
+th {
+background: #f6f8fa;
+}
+tr:nth-child(even) {
+background: #fbfcfd;
+}
+@page {
+size: A4;
+margin: 20mm 18mm 22mm;
+@bottom-right {
+color: #57606a;
+font-size: 9pt;
+content: "Página " counter(page) " de " counter(pages);
+}
+}
+@media print {
+body {
+max-width: none;
+margin: 0;
+padding: 0;
+font-size: 10.5pt;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+pre,
+blockquote,
+table,
+img {
+break-inside: avoid;
+}
+h1,
+h2,
+h3,
+h4 {
+break-after: avoid;
+}
+thead {
+display: table-header-group;
+}
+tr {
+break-inside: avoid;
+}
+pre {
+white-space: pre-wrap;
+overflow-wrap: anywhere;
+}
+#title-block-header,
+.solo-pantalla {
+display: none !important;
+}
+}
+@media screen and (max-width: 600px) {
+body {
+padding: 1rem;
+font-size: 0.98rem;
+}
+h1 {
+font-size: 1.8rem;
+}
+}</style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#seguridad-informática" id="toc-seguridad-informática">Seguridad informática</a>
+<ul>
+<li><a href="#qué-es-un-ataque-informático" id="toc-qué-es-un-ataque-informático">¿Qué es un ataque informático?</a>
+<ul>
+<li><a href="#los-3-objetivos-de-un-ataque-la-tríada-cid" id="toc-los-3-objetivos-de-un-ataque-la-tríada-cid">Los 3 objetivos de
+un ataque (la tríada CID)</a></li>
+<li><a href="#quiénes-hacen-esto-y-por-qué" id="toc-quiénes-hacen-esto-y-por-qué">¿Quiénes hacen esto y por
+qué?</a></li>
+</ul></li>
+<li><a href="#ingeniería-social" id="toc-ingeniería-social">Ingeniería
+social</a>
+<ul>
+<li><a href="#cómo-funciona-el-engaño" id="toc-cómo-funciona-el-engaño">¿Cómo funciona el engaño?</a></li>
+</ul></li>
+<li><a href="#malware" id="toc-malware">Malware</a></li>
+<li><a href="#contraseñas-seguras" id="toc-contraseñas-seguras">Contraseñas seguras</a>
+<ul>
+<li><a href="#cómo-rompe-un-atacante-una-contraseña" id="toc-cómo-rompe-un-atacante-una-contraseña">¿Cómo rompe un atacante
+una contraseña?</a></li>
+<li><a href="#la-paradoja-de-la-complejidad-longitud-vs.-símbolos" id="toc-la-paradoja-de-la-complejidad-longitud-vs.-símbolos">La paradoja
+de la complejidad: longitud vs. símbolos</a></li>
+<li><a href="#los-4-pilares-de-una-contraseña-segura" id="toc-los-4-pilares-de-una-contraseña-segura">Los 4 pilares de una
+contraseña segura</a></li>
+</ul></li>
+<li><a href="#actualizaciones" id="toc-actualizaciones">Actualizaciones</a>
+<ul>
+<li><a href="#por-qué-son-importantes" id="toc-por-qué-son-importantes">¿Por qué son importantes?</a></li>
+</ul></li>
+<li><a href="#copias-de-seguridad" id="toc-copias-de-seguridad">Copias
+de seguridad</a>
+<ul>
+<li><a href="#los-4-enemigos-de-tus-datos" id="toc-los-4-enemigos-de-tus-datos">Los 4 enemigos de tus
+datos</a></li>
+</ul></li>
+<li><a href="#wi-fi" id="toc-wi-fi">Wi-Fi</a>
+<ul>
+<li><a href="#los-2-riesgos-principales" id="toc-los-2-riesgos-principales">Los 2 riesgos principales</a></li>
+<li><a href="#las-3-reglas-de-supervivencia" id="toc-las-3-reglas-de-supervivencia">Las 3 reglas de
+supervivencia</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="seguridad-informática">Seguridad informática</h1>
+<h2 id="qué-es-un-ataque-informático">¿Qué es un ataque
+informático?</h2>
+<p>Un ataque informático es cualquier acción deliberada donde un tercero
+intenta ingresar, romper, alterar o dejar fuera de servicio un sistema,
+una red o un dispositivo sin autorización.</p>
+<h3 id="los-3-objetivos-de-un-ataque-la-tríada-cid">Los 3 objetivos de
+un ataque (la tríada CID)</h3>
+<p>En seguridad informática, decimos que un ataque siempre busca romper
+al menos uno de estos tres pilares:</p>
+<ul>
+<li><strong>Confidencialidad (ver lo que no deben):</strong> cuando
+alguien accede a información privada.
+<ul>
+<li><em>Ejemplo:</em> te roban la contraseña de Instagram, leen tus
+chats o filtran la base de datos con las notas de la escuela.</li>
+</ul></li>
+<li><strong>Integridad (cambiar lo que no deben):</strong> cuando
+alteran la información para que deje de ser real o confiable.
+<ul>
+<li><em>Ejemplo:</em> un atacante entra al <em>homebanking</em> de un
+usuario y cambia el número de cuenta de destino de una transferencia, o
+modifica un archivo de configuración para desactivar el antivirus.</li>
+</ul></li>
+<li><strong>Disponibilidad (dejar fuera de servicio un
+sistema):</strong> cuando bloquean el acceso a un servicio para que
+nadie pueda usarlo.
+<ul>
+<li><em>Ejemplo:</em> tumbar la página web del gobierno o de la escuela
+un día clave, o infectar una computadora con un virus que te encripta el
+disco rígido y no te deja arrancar el sistema operativo.</li>
+</ul></li>
+</ul>
+<h3 id="quiénes-hacen-esto-y-por-qué">¿Quiénes hacen esto y por
+qué?</h3>
+<p>Olvídense de la película del pibe con capucha negra en un sótano
+oscuro tipeando a toda velocidad. Hoy la realidad es más variada:</p>
+<ol type="1">
+<li><strong>Por plata:</strong> la mayoría de los ataques buscan
+extorsionar (pedir un rescate para devolver los datos) o robar
+credenciales para sacar plata de cuentas bancarias y billeteras
+virtuales.</li>
+<li><strong>Sistemas automáticos (<em>bots</em>):</strong> no hay un
+humano buscando tu computadora específica; hay programas dando vueltas
+por internet escaneando miles de direcciones IP por segundo a ver cuál
+tiene un puerto abierto o una contraseña débil tipo
+<code>123456</code>.</li>
+<li><strong>Curiosidad o <em>script kiddies</em>:</strong> gente que
+descarga herramientas ya hechas en internet y las prueba contra redes
+abiertas o servidores para ver qué pasa, sin medir las
+consecuencias.</li>
+</ol>
+<hr />
+<h2 id="ingeniería-social">Ingeniería social</h2>
+<p>La ingeniería social no es romper un sistema informático a puro
+código ni escribir un <em>script</em> complejo en la consola. Es algo
+más viejo que la informática misma: <strong>hackear a las
+personas</strong>.</p>
+<h3 id="cómo-funciona-el-engaño">¿Cómo funciona el engaño?</h3>
+<p>Los ciberdelincuentes no buscan una falla en el software; buscan una
+falla en cómo pensamos. Usan la psicología para jugar con cuatro cosas
+básicas: <strong>la urgencia, el miedo, la curiosidad o el interés por
+conseguir algo gratis</strong>. Cuando actuamos por impulso o bajo
+presión, dejamos de pensar con lógica y no verificamos lo que estamos
+haciendo.</p>
+<ul>
+<li><strong><em>Phishing</em> (el anzuelo por correo o
+mensaje):</strong> te llega un correo o mensaje que dice: <em>«Tu cuenta
+de Instagram o Mercado Pago va a ser bloqueada en 2 horas por actividad
+sospechosa. Entrá a este enlace para verificar tu identidad»</em>. Te
+entra el pánico por la urgencia, tocás el enlace, entrás a una página
+que es idéntica a la real, ponés tu usuario y clave… y se los regalaste
+en bandeja.</li>
+<li><strong><em>Smishing</em>:</strong> el mismo engaño realizado
+mediante mensajes de texto (SMS).</li>
+<li><strong><em>Vishing</em>:</strong> el engaño realizado mediante
+llamadas telefónicas.</li>
+</ul>
+<hr />
+<h2 id="malware">Malware</h2>
+<p>El término <em>malware</em> viene de la unión de dos palabras en
+inglés: <em>malicious ware</em> (software malicioso). Básicamente, es
+cualquier programa, <em>script</em> o código diseñado intencionalmente
+para infectar, alterar, robar datos o tomar el control de un dispositivo
+sin el permiso del dueño.</p>
+<ol type="1">
+<li><strong>Virus:</strong> es un código que necesita un «archivo
+huésped» para funcionar (un ejecutable <code>.exe</code>, un archivo de
+Word o un PDF). Cuando ejecutás ese archivo, el virus se activa y busca
+infectar otros programas de la compu.</li>
+<li><strong>Gusano (<em>worm</em>):</strong> a diferencia del virus, el
+gusano no necesita infectar un archivo ni que un humano le dé doble
+clic. Se aprovecha de fallas de red para saltar de una compu a otra
+automáticamente por la red del colegio o de tu casa.</li>
+<li><strong>Troyano (<em>trojan</em>):</strong> es el clásico «regalo
+envenenado». Te descargás un programa que parece genial (un <em>mod</em>
+de juego, un instalador pirata de Photoshop, un ejecutable para activar
+Windows gratis), pero por dentro trae una «puerta trasera»
+(<em>backdoor</em>) que le da control total de tu sistema a un atacante
+externo.</li>
+<li><strong><em>Ransomware</em> (el secuestrador):</strong> hoy en día
+es la amenaza más peligrosa a nivel comercial e industrial. Apenas entra
+a tu equipo, encripta (cifra) todos tus archivos personales (fotos,
+proyectos, documentos) y te muestra una pantalla exigiendo un pago en
+criptomonedas para darte la clave de desencriptación.</li>
+<li><strong><em>Spyware</em> y <em>keyloggers</em> (los
+espías):</strong> programas invisibles que corren en segundo plano. Un
+<em>keylogger</em>, por ejemplo, registra absolutamente cada tecla que
+tocás en el teclado y se la envía al atacante (ideal para robar
+contraseñas mientras las tipeás).</li>
+<li><strong><em>Botnets</em> (compus zombi):</strong> infectan tu equipo
+no para romperlo, sino para usar el procesador y la placa de red junto a
+miles de otras compus infectadas en el mundo para lanzar ataques masivos
+a páginas web sin que te des cuenta.</li>
+</ol>
+<hr />
+<h2 id="contraseñas-seguras">Contraseñas seguras</h2>
+<p>Una contraseña no está para frenar a un humano adivinando letras
+frente a la pantalla; está pensada para resistir contra procesadores
+informáticos procesando millones de combinaciones por segundo.</p>
+<h3 id="cómo-rompe-un-atacante-una-contraseña">¿Cómo rompe un atacante
+una contraseña?</h3>
+<p>Para diseñar una clave fuerte, primero hay que entender cómo las
+descubren los programas automatizados:</p>
+<ol type="1">
+<li><strong>Ataques de diccionario:</strong> un <em>script</em> descarga
+listas de millones de palabras comunes, nombres, países, clubes de
+fútbol y combinaciones típicas (<code>123456</code>,
+<code>contraseña</code>, <code>river2025</code>, <code>qwerty</code>).
+Si tu clave está en un diccionario, cae en menos de un segundo.</li>
+<li><strong>Ataques de fuerza bruta:</strong> el software prueba todas
+las combinaciones posibles de caracteres (letras, números, símbolos) una
+por una hasta dar con la correcta.</li>
+<li><strong>Reutilización de credenciales (<em>credential
+stuffing</em>):</strong> si usás la misma contraseña para el correo de
+la escuela, la cuenta de Discord, el juego en línea y Mercado Pago… en
+el momento en que vulneran la base de datos de una página chica donde te
+registraste hace tres años, esa clave filtrada la prueban
+automáticamente en todos los servicios grandes.</li>
+</ol>
+<h3 id="la-paradoja-de-la-complejidad-longitud-vs.-símbolos">La paradoja
+de la complejidad: longitud vs. símbolos</h3>
+<p>Mucha gente cree que una contraseña como <code>P@ssw0rd1!</code> es
+supersegura porque tiene mayúsculas, números y símbolos. La realidad es
+que los algoritmos de <em>cracking</em> ya tienen programadas esas
+sustituciones obvias (cambiar la <code>a</code> por <code>@</code> o la
+<code>o</code> por <code>0</code>).</p>
+<p>Lo que realmente destruye la capacidad de cálculo de una computadora
+es la <strong>entropía</strong>, que depende directamente de la
+<strong>longitud</strong> de la clave:</p>
+<ul>
+<li><strong>Clave corta y compleja (<code>K#9x!m</code>):</strong> tiene
+pocos caracteres. Un software de fuerza bruta la saca en milisegundos
+porque la cantidad total de combinaciones es baja.</li>
+<li><strong>Frase de paso (<em>passphrase</em>, ej.
+<code>MateCalienteTermoCelular42</code>):</strong> es larga (más de 20
+caracteres), no usa sustituciones raras y es facilísima de recordar para
+un humano, pero para una computadora representa un número astronómico de
+combinaciones que tardaría siglos en probar.</li>
+</ul>
+<h3 id="los-4-pilares-de-una-contraseña-segura">Los 4 pilares de una
+contraseña segura</h3>
+<ol type="1">
+<li><strong>Longitud mínima de 12 a 16 caracteres:</strong> usar frases
+de paso compuestas por 3 o 4 palabras no relacionadas.</li>
+<li><strong>Unicidad:</strong> una contraseña distinta para cada cuenta.
+Jamás repetir claves entre servicios importantes.</li>
+<li><strong>Uso de gestores de contraseñas (<em>password
+managers</em>):</strong> nadie puede memorizar 40 contraseñas de 16
+caracteres aleatorios. Herramientas como Bitwarden, KeePass o el gestor
+integrado del sistema operativo guardan todo cifrado en una «bóveda» y
+solo tenés que acordarte de una única clave maestra.</li>
+<li><strong>Verificación en dos pasos (2FA / MFA):</strong> es el
+chaleco antibalas. Añade una segunda capa de seguridad: <em>algo que
+sabés</em> (la contraseña) + <em>algo que tenés</em> (un código temporal
+generado por una aplicación como Google Authenticator o Aegis en tu
+celular). Incluso si te roban la clave, no pueden entrar sin tu
+dispositivo.</li>
+</ol>
+<hr />
+<h2 id="actualizaciones">Actualizaciones</h2>
+<p>Las actualizaciones son modificaciones que realizan los
+desarrolladores de un sistema operativo, una aplicación o un dispositivo
+para mejorar su funcionamiento, corregir errores y solucionar
+vulnerabilidades de seguridad.</p>
+<h3 id="por-qué-son-importantes">¿Por qué son importantes?</h3>
+<p>Muchos ataques informáticos aprovechan fallas conocidas en programas
+desactualizados. Cuando una empresa descubre una vulnerabilidad, publica
+una actualización que la corrige. Si el usuario no la instala, su
+dispositivo sigue siendo vulnerable.</p>
+<hr />
+<h2 id="copias-de-seguridad">Copias de seguridad</h2>
+<blockquote>
+<p><em>«Existen dos tipos de personas: las que hacen copias de seguridad
+y las que las van a empezar a hacer después de perderlo todo».</em></p>
+</blockquote>
+<p>Una copia de seguridad es un duplicado exacto de tus archivos o de un
+sistema completo, resguardado en un medio de almacenamiento
+independiente, para que puedas restaurar la información en caso de un
+desastre.</p>
+<h3 id="los-4-enemigos-de-tus-datos">Los 4 enemigos de tus datos</h3>
+<p>¿Por qué es indispensable tener un plan de copias de seguridad
+automáticas (<em>backups</em>) en una empresa o en la red de la
+escuela?</p>
+<ol type="1">
+<li><strong>Fallas físicas (<em>hardware</em>):</strong> los discos
+rígidos mecánicos (HDD) se desgastan y fallan; las memorias sólidas
+(SSD) o los pendrives pueden quemarse de un segundo a otro sin dar
+síntomas previos.</li>
+<li><strong>Ataques de <em>ransomware</em>:</strong> como vimos al
+hablar de <em>malware</em>, si un <em>ransomware</em> te encripta el
+disco, la única forma real de no pagar un rescate y recuperar todo en
+pocas horas es restaurando una copia limpia.</li>
+<li><strong>Errores humanos:</strong> borrar accidentalmente una base de
+datos o sobrescribir un proyecto importante con un comando equivocado
+(mandar a la papelera lo que no debías o ejecutar un <code>rm -rf</code>
+desafortunado).</li>
+<li><strong>Accidentes o robos:</strong> un corte de luz que daña el
+equipo, un incendio en el edificio o el robo físico de la computadora o
+servidor.</li>
+</ol>
+<hr />
+<h2 id="wi-fi">Wi-Fi</h2>
+<p>En una red Wi-Fi pública o abierta (de una plaza, un colectivo o un
+café), el tráfico viaja por el aire sin cifrar a nivel de red.
+Cualquiera conectado a esa misma antena puede interceptar los paquetes
+de datos que entran y salen de tu celular.</p>
+<h3 id="los-2-riesgos-principales">Los 2 riesgos principales</h3>
+<ol type="1">
+<li><strong><em>Man-in-the-middle</em> (el intermediario):</strong> un
+atacante usa programas para «ponerse en el medio» de tu celular y el
+<em>router</em>. Todo lo que enviás o recibís pasa primero por su
+compu.</li>
+<li><strong><em>Evil twin</em> (el gemelo falso):</strong> alguien
+prende un <em>router</em> propio con el mismo nombre del lugar (ejemplo:
+<code>WIFI_GRATIS_PLAZA</code>). Tu teléfono se conecta automáticamente
+pensando que es la red real, pero le estás entregando tus datos
+directamente al atacante.</li>
+</ol>
+<h3 id="las-3-reglas-de-supervivencia">Las 3 reglas de
+supervivencia</h3>
+<ul>
+<li><strong>Cero cuentas sensibles:</strong> jamás abran Mercado Pago,
+<em>homebanking</em> ni redes sociales en una red Wi-Fi abierta. Para
+eso usen siempre sus datos móviles (4G/5G).</li>
+<li><strong>Activen una VPN:</strong> si están obligados a usar Wi-Fi
+pública, la VPN crea un «túnel cifrado» para que nadie pueda espiar lo
+que navegan.</li>
+<li><strong>Apaguen el Wi-Fi automático:</strong> desactiven la opción
+«Conectarse automáticamente a redes abiertas» para evitar que el celular
+se enganche solo a antenas sospechosas.</li>
+</ul>
+</body>
+</html>
