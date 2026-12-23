@@ -23,5 +23,5 @@ Wiki de módulos de estudio. Cada módulo tiene una versión web para ver online
 
 ## Bibliografía
 - [Marking codes for resistors and capacitors](bibliografia/IEC-60062-2016.pdf)
-- [Marking codes for resistors and capacitors](bibliografia/)
-- [Marking codes for resistors and capacitors](bibliografia/)
+- [Guia ciberseguridad administradores fincas](bibliografia/guia_ciberseguridad_administradores_fincas.pdf)
+- [Guía de ciberataques](bibliografia/osi-guia-ciberataques.pdf)
