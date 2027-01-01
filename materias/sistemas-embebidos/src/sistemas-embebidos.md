@@ -55,6 +55,7 @@ A diferencia de una computadora personal (PC) o un smartphone —diseñados para
 ## Estructura lógica de un sistema embebido
 
 ```mermaid
+    flowchart LR
     A[ENTRADA] --> B[PROCESAMIENTO] --> C[SALIDA]
 ```
 
@@ -91,7 +92,8 @@ Es la acción que realiza el sistema.
 *¿Cómo funcionaría una luz que se enciende automáticamente cuando oscurece?*
 
 ```mermaid
-    Sensor de luz --> Microcontrolador --> Lámpara
+    flowchart LR
+    sensor[Sensor de luz] --> controlador[Microcontrolador] --> lampara[Lámpara]
 ```
 
 Y luego agregá el programa:
@@ -143,11 +145,11 @@ Permiten que el sistema **actúe sobre el mundo físico**.
 ### Esquema de interacción
 
 ```mermaid
-    MUNDO FÍSICO
-    ↓  
-    SENSOR → MICROCONTROLADOR → ACTUADOR
-    ↓
-    MUNDO FÍSICO
+    flowchart TD
+    mundo_inicial[Mundo físico] --> sensor[Sensor]
+    sensor --> controlador[Microcontrolador]
+    controlador --> actuador[Actuador]
+    actuador --> mundo_final[Mundo físico]
 ```
 
 > *Los sensores permiten medir. Los actuadores permiten actuar. El programa decide qué hacer con la información.*
@@ -215,7 +217,8 @@ Diseñá un **sistema embebido** que pueda ayudar a resolver ese problema:
 6. Realizá un esquema simple utilizando el modelo:
 
 ```mermaid
-    ENTRADA → PROCESAMIENTO → SALIDA
+    flowchart LR
+    A[ENTRADA] --> B[PROCESAMIENTO] --> C[SALIDA]
 ```
 
 Finalmente, agregá un **dibujo o diagrama** de cómo imaginás tu sistema.

@@ -6,6 +6,7 @@ on:
       - master
     paths:
       - index.md
+      - .github/workflows/build.yml
       - '**/src/*.md'
       - '**/src/*.svg'
       - assets/estilo.css
@@ -25,6 +26,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes pandoc weasyprint
 
+      - name: Install Mermaid CLI
+        run: |
+          npm install --prefix "$RUNNER_TEMP/mermaid-cli" @mermaid-js/mermaid-cli
+          echo "$RUNNER_TEMP/mermaid-cli/node_modules/.bin" >> "$GITHUB_PATH"
+
       - name: Compile study modules
         env:
           GITHUB_WORKSPACE: ${{ github.workspace }}
@@ -36,19 +42,23 @@ jobs:
             dist_dir="$materia_dir/dist"
             name="$(basename "$source" .md)"
             mkdir -p "$dist_dir"
+            compiled_dir="$(mktemp -d)"
+            compiled_source="$compiled_dir/$name.md"
 
-            pandoc "$source" \
+            mmdc --input "$source" --output "$compiled_source"
+
+            pandoc "$compiled_source" \
               --standalone \
               --embed-resources \
               --toc \
               --css="$GITHUB_WORKSPACE/assets/estilo.css" \
-              --resource-path=".:$source_dir" \
+              --resource-path=".:$source_dir:$compiled_dir" \
               --output="$dist_dir/$name.html"
 
-            pandoc "$source" \
+            pandoc "$compiled_source" \
               --pdf-engine=weasyprint \
               --css="$GITHUB_WORKSPACE/assets/estilo.css" \
-              --resource-path=".:$source_dir" \
+              --resource-path=".:$source_dir:$compiled_dir" \
               --output="$dist_dir/$name.pdf"
           done < <(find materias -type f -path '*/src/*.md' -print0)
 

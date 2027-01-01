@@ -152,10 +152,10 @@ FIN
 flowchart TD
  A([INICIO]) --> B[contador_autos = 0]
     B --> C{¿contador_autos < 3?}
-    C -- SÍ → --> D[Levantar barrera]
+    C -- "SÍ" --> D[Levantar barrera]
     D --> E[contador_autos = contador_autos + 1]
     E --> C
-    C -- NO → --> F([NO LEVANTAR BARRERA])
+    C -- "NO" --> F([NO LEVANTAR BARRERA])
     F --> G([FIN])
     
 
