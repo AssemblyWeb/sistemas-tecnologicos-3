@@ -30,8 +30,7 @@ Wiki de módulos de estudio. Cada módulo tiene una versión web para ver online
 
 - [Pseudocódigo (HTML)](materias/pseudocodigo/dist/pseudocodigo.html)
 - [Pseudocódigo (PDF)](materias/pseudocodigo/dist/pseudocodigo.pdf)
-- [Explicación didáctica del contador (HTML)](materias/pseudocodigo/dist/explicaci_n_did_ctica_del_contador.html)
-- [Explicación didáctica del contador (PDF)](materias/pseudocodigo/dist/explicaci_n_did_ctica_del_contador.pdf)
+
 
 ## Material complementario: Resistencias
 
@@ -48,6 +47,6 @@ Wiki de módulos de estudio. Cada módulo tiene una versión web para ver online
 - [Guía metodológica general de 3.er año — Continuemos Estudiando](bibliografia/guia-metodologica-general-3er-ano-continuemos-estudiando.pdf)
 - [La Educación Tecnológica: aportes para su implementación](<bibliografia/La Educación Tecnológica. Aportes para su implementación EL007256.pdf>)
 - [Fundamentos de Programación — Joyanes](<bibliografia/Fundamentos de Programacion - Joyanes.pdf>)
-- [Educación técnico-profesional: recursos didácticos](<bibliografia/Educación técnico-profesional - recursos didactivos EL007430.pdf>)
-- [Educación técnico-profesional: recursos didácticos para invernadero automatizado](<bibliografia/Educación técnico-profesional - recursos didactivos Invernadero automatizado EL007246.pdf>)
+- [Educación técnico-profesional: recursos didácticos](bibliografia/Educacion_tecnico-profesional-recursos_didactivos_asensor-EL007430.pdf)
+- [Educación técnico-profesional: recursos didácticos para invernadero automatizado](bibliografia/Educacion_tecnico-profesional-recursos_didactivos_invernadero_automatizado-EL007246.pdf)
 - [La enseñanza y el aprendizaje basados en proyectos — EABP-ETP](<bibliografia/La enseñanza y el aprendizaje basados en proyectos EABP-ETP-Digital.pdf>)
