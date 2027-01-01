@@ -8,6 +8,7 @@ on:
       - index.md
       - .github/workflows/build.yml
       - .github/puppeteer-config.json
+      - .github/mermaid-config.json
       - '**/src/*.md'
       - '**/src/*.svg'
       - assets/estilo.css
@@ -49,6 +50,7 @@ jobs:
             mmdc \
               --input "$source" \
               --output "$compiled_source" \
+              --configFile "$GITHUB_WORKSPACE/.github/mermaid-config.json" \
               --puppeteerConfigFile "$GITHUB_WORKSPACE/.github/puppeteer-config.json"
 
             pandoc "$compiled_source" \
