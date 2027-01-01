@@ -1,5 +1,7 @@
 {
-  "flowchart": {
-    "htmlLabels": false
+  "htmlLabels": false,
+  "themeVariables": {
+    "primaryTextColor": "#000000",
+    "textColor": "#000000"
   }
 }
