@@ -61,6 +61,8 @@ jobs:
 
             pandoc "$compiled_source" \
               --pdf-engine=weasyprint \
+              --standalone \
+              --embed-resources \
               --css="$GITHUB_WORKSPACE/assets/estilo.css" \
               --resource-path=".:$source_dir:$compiled_dir" \
               --output="$dist_dir/$name.pdf"
