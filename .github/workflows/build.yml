@@ -7,6 +7,7 @@ on:
     paths:
       - index.md
       - .github/workflows/build.yml
+      - .github/puppeteer-config.json
       - '**/src/*.md'
       - '**/src/*.svg'
       - assets/estilo.css
@@ -45,7 +46,10 @@ jobs:
             compiled_dir="$(mktemp -d)"
             compiled_source="$compiled_dir/$name.md"
 
-            mmdc --input "$source" --output "$compiled_source"
+            mmdc \
+              --input "$source" \
+              --output "$compiled_source" \
+              --puppeteerConfigFile "$GITHUB_WORKSPACE/.github/puppeteer-config.json"
 
             pandoc "$compiled_source" \
               --standalone \
