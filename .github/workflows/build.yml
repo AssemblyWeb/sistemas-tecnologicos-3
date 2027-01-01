@@ -60,12 +60,13 @@ jobs:
               --output="$dist_dir/$name.html"
 
             pandoc "$compiled_source" \
-              --pdf-engine=weasyprint \
               --standalone \
               --embed-resources \
               --css="$GITHUB_WORKSPACE/assets/estilo.css" \
               --resource-path=".:$source_dir:$compiled_dir" \
-              --output="$dist_dir/$name.pdf"
+              --output="$compiled_dir/$name-pdf.html"
+
+            weasyprint "$compiled_dir/$name-pdf.html" "$dist_dir/$name.pdf"
           done < <(find materias -type f -path '*/src/*.md' -print0)
 
       - name: Compile wiki homepage
